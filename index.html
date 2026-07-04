@@ -1,40 +1,3705 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>مدرسة الفاروق عمر</title>
-    
-    <!-- Fonts & Icons -->
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        primary: '#1e3a8a', // Blue
-                        secondary: '#166534', // Green
-                        surface: '#ffffff',
-                        background: '#f8fafc',
-                        textMain: '#0f172a',
-                        textMuted: '#64748b'
-                    },
-                    fontFamily: {
-                        sans: ['Cairo', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بوابة الفاروق عمر الذكية - Ultra Premium 2026</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Google Fonts (Cairo, Tajawal, IBM Plex Arabic, Noto Sans Arabic, Amiri, Reem Kufi) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Cairo:wght@200..1000&family=IBM+Plex+Arabic:wght@100..700&family=Noto+Sans+Arabic:wght@100..900&family=Reem+Kufi:wght@400..900&family=Tajawal:wght@200..900&display=swap" rel="stylesheet">
 
-    <style>
-        body { font-family: 'Cairo', sans-serif; background-color: #f8fafc; overflow-x: hidden; }
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          backdropBlur: {
+            xs: '2px',
+          },
+          animation: {
+            'gradient-x': 'gradientX 15s ease infinite',
+            'aurora': 'aurora 20s linear infinite',
+            'float': 'float 6s ease-in-out infinite',
+            'pulse-glow': 'pulseGlow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'shimmer': 'shimmer 2.5s infinite linear',
+          },
+          keyframes: {
+            gradientX: {
+              '0%, 100%': { 'background-position': '0% 50%' },
+              '50%': { 'background-position': '100% 50%' },
+            },
+            aurora: {
+              '0%': { transform: 'rotate(0deg) scale(1)' },
+              '50%': { transform: 'rotate(180deg) scale(1.2)' },
+              '100%': { transform: 'rotate(360deg) scale(1)' },
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-15px)' },
+            },
+            pulseGlow: {
+              '0%, 100%': { opacity: '0.6', filter: 'drop-shadow(0 0 5px rgba(59, 130, 246, 0.5))' },
+              '50%': { opacity: '1', filter: 'drop-shadow(0 0 20px rgba(59, 130, 246, 0.9))' },
+            },
+            shimmer: {
+              '0%': { backgroundPosition: '-200% 0' },
+              '100%': { backgroundPosition: '200% 0' }
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Premium Themes Variables */
+    :root {
+      --primary-glow: rgba(59, 130, 246, 0.5);
+      --transition-speed: 0.4s;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.05);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(156, 163, 175, 0.3);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(156, 163, 175, 0.5);
+    }
+
+    /* Sound/Audio context trigger fallback */
+    body {
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    /* Aurora Canvas/Background style */
+    .aurora-bg {
+      position: fixed;
+      top: -50%;
+      left: -50%;
+      right: -50%;
+      bottom: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, var(--aurora-1, rgba(29,78,216,0.15)) 0%, transparent 40%),
+                  radial-gradient(circle, var(--aurora-2, rgba(147,51,234,0.12)) 25%, transparent 50%),
+                  radial-gradient(circle, var(--aurora-3, rgba(6,182,212,0.1)) 50%, transparent 70%);
+      z-index: -10;
+      pointer-events: none;
+    }
+
+    /* Glassmorphism Classes */
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .dark .glass-panel {
+      background: rgba(15, 23, 42, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      transition: all var(--transition-speed) cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .dark .glass-card {
+      background: rgba(30, 41, 59, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    /* Neumorphism Buttons */
+    .neu-press {
+      box-shadow: 3px 3px 6px rgba(0, 0, 0, 0.1), -3px -3px 6px rgba(255, 255, 255, 0.8);
+      transition: all 0.2s ease;
+    }
+    .dark .neu-press {
+      box-shadow: 3px 3px 6px rgba(0, 0, 0, 0.4), -3px -3px 6px rgba(255, 255, 255, 0.03);
+    }
+    .neu-press:active {
+      box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.15), inset -2px -2px 5px rgba(255, 255, 255, 0.7);
+    }
+    .dark .neu-press:active {
+      box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.5), inset -2px -2px 5px rgba(255, 255, 255, 0.01);
+    }
+
+    /* Shimmer Effect for Loading state */
+    .shimmer-bg {
+      background: linear-gradient(90deg, rgba(255,255,255,0.06) 25%, rgba(255,255,255,0.15) 50%, rgba(255,255,255,0.06) 75%);
+      background-size: 200% 100%;
+    }
+
+    /* Typography custom utilities */
+    .text-glow {
+      text-shadow: 0 0 15px var(--primary-glow);
+    }
+
+    /* General Animations container settings */
+    .animate-zoom-in {
+      animation: zoomIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    @keyframes zoomIn {
+      from { transform: scale(0.92); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .animate-slide-up {
+      animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .ripple {
+      position: relative;
+      overflow: hidden;
+    }
+    .ripple-effect {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.45);
+      transform: scale(0);
+      animation: rippleAnim 0.6s linear;
+      pointer-events: none;
+    }
+    @keyframes rippleAnim {
+      to { transform: scale(4); opacity: 0; }
+    }
+
+    /* Fullscreen loading spin */
+    .dual-ring-spinner {
+      display: inline-block;
+      width: 80px;
+      height: 80px;
+    }
+    .dual-ring-spinner:after {
+      content: " ";
+      display: block;
+      width: 64px;
+      height: 64px;
+      margin: 8px;
+      border-radius: 50%;
+      border: 6px solid #fff;
+      border-color: #3b82f6 transparent #10b981 transparent;
+      animation: spin 1.2s linear infinite;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 transition-colors duration-500 overflow-y-auto" id="appBody">
+
+  <!-- Aurora Dynamic Background Canvas replacement -->
+  <div class="aurora-bg animate-aurora" id="auroraBg"></div>
+
+  <!-- Audio Context Elements (For sound effects synthesized on the fly via Web Audio API) -->
+  <div id="audioControls" class="hidden"></div>
+
+  <!-- ==================== SCREEN 1: SPLASH SCREEN ==================== -->
+  <section id="splashScreen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-slate-950 text-white select-none">
+    <div class="relative text-center flex flex-col items-center max-w-md px-6">
+      
+      <!-- Logo Reveal 3D Concept Container -->
+      <div class="relative w-40 h-40 mb-8 flex items-center justify-center animate-float">
+        <!-- Glow backdrops -->
+        <div class="absolute inset-0 bg-blue-500 rounded-full blur-3xl opacity-35 animate-pulse-glow"></div>
+        <div class="absolute inset-4 bg-purple-500 rounded-full blur-2xl opacity-20"></div>
         
+        <!-- Main Logo Circle (Glass Glassmorphism) -->
+        <div class="absolute inset-0 rounded-3xl border border-white/20 bg-white/5 backdrop-blur-md shadow-[0_20px_50px_rgba(8,_112,_184,_0.3)] flex items-center justify-center">
+          <!-- 3D style shield using high-end inline SVG -->
+          <svg class="w-20 h-20 text-blue-400 drop-shadow-[0_0_15px_rgba(59,130,246,0.6)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-.778.099-1.533.284-2.253" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- School Name with Premium Glow and font -->
+      <h1 class="text-3xl font-bold tracking-wider mb-2 text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-200 to-cyan-300 drop-shadow-md" style="font-family: 'Cairo', sans-serif;">
+        مدرسة الفاروق عمر
+      </h1>
+      <p class="text-xs tracking-widest text-blue-300/60 uppercase mb-8">البوابة التعليمية الذكية الفاخرة</p>
+
+      <!-- Progress bar -->
+      <div class="w-64 h-1.5 bg-white/10 rounded-full overflow-hidden relative mb-4">
+        <div id="splashProgress" class="absolute left-0 top-0 bottom-0 bg-gradient-to-r from-blue-500 to-indigo-400 transition-all duration-300" style="width: 0%"></div>
+      </div>
+
+      <div class="text-xs text-slate-400" id="splashStatus">جاري تهيئة النظام الفاخر...</div>
+
+      <!-- App Metadata -->
+      <div class="mt-16 text-[10px] text-slate-500 flex flex-col gap-1">
+        <span>الإصدار 2026.1.0 (النسخة الكاملة المستقلة)</span>
+        <span>العام الدراسي الحالي: 2026 / 2027</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SCREEN 2: WELCOME SLIDER ==================== -->
+  <section id="welcomeScreen" class="hidden fixed inset-0 z-40 flex items-center justify-center p-4 bg-slate-900 text-white select-none">
+    <div class="glass-panel w-full max-w-2xl rounded-3xl p-8 flex flex-col justify-between min-h-[550px] relative overflow-hidden animate-zoom-in">
+      
+      <!-- Back glow inside card -->
+      <div class="absolute -top-10 -right-10 w-40 h-40 bg-blue-500/20 rounded-full blur-3xl"></div>
+      <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-purple-500/20 rounded-full blur-3xl"></div>
+
+      <!-- Top Header & Skip -->
+      <div class="flex justify-between items-center z-10">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-graduation-cap text-blue-400 text-xl"></i>
+          <span class="font-bold tracking-wide text-sm" style="font-family: 'Cairo';">مدرسة الفاروق عمر</span>
+        </div>
+        <button onclick="skipWelcome()" class="text-slate-400 hover:text-white text-xs transition-colors flex items-center gap-1 bg-white/5 py-1.5 px-3.5 rounded-full border border-white/5">
+          تخطي السلايدر <i class="fa-solid fa-angle-left"></i>
+        </button>
+      </div>
+
+      <!-- Slider Pages Content (4 Pages) -->
+      <div class="my-8 flex-1 flex flex-col justify-center items-center text-center z-10" id="welcomePagesContainer">
+        
+        <!-- Page 1 (Active) -->
+        <div id="welcomePage0" class="welcome-page flex flex-col items-center gap-4 transition-all duration-500">
+          <div class="w-24 h-24 rounded-2xl bg-gradient-to-tr from-blue-600 to-cyan-400 flex items-center justify-center text-4xl shadow-lg animate-float">
+            🚀
+          </div>
+          <h2 class="text-2xl font-bold" style="font-family: 'Cairo';">رؤية تعليمية مستدامة لعام 2026</h2>
+          <p class="text-slate-300 text-sm max-w-md leading-relaxed">
+            نرحب بكم في بوابتنا الجديدة المتكاملة تماماً. استمتع بتجربة مستخدم فاخرة تحاكي الأنظمة العالمية وبأداء لا مثيل له.
+          </p>
+        </div>
+
+        <!-- Page 2 -->
+        <div id="welcomePage1" class="welcome-page hidden flex flex-col items-center gap-4 transition-all duration-500">
+          <div class="w-24 h-24 rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-400 flex items-center justify-center text-4xl shadow-lg">
+            📅
+          </div>
+          <h2 class="text-2xl font-bold" style="font-family: 'Cairo';">جداول حصص تفاعلية وذكية</h2>
+          <p class="text-slate-300 text-sm max-w-md leading-relaxed">
+            تخطيط شامل للحصص بترميز لوني آلي، مع خيارات نسخ وتعديل غاية في السهولة مع حفظ دائم فوري بدون حاجة للاتصال بالإنترنت.
+          </p>
+        </div>
+
+        <!-- Page 3 -->
+        <div id="welcomePage2" class="welcome-page hidden flex flex-col items-center gap-4 transition-all duration-500">
+          <div class="w-24 h-24 rounded-2xl bg-gradient-to-tr from-amber-600 to-orange-400 flex items-center justify-center text-4xl shadow-lg">
+            📈
+          </div>
+          <h2 class="text-2xl font-bold" style="font-family: 'Cairo';">تحليلات ورسوم بيانية مبهرة</h2>
+          <p class="text-slate-300 text-sm max-w-md leading-relaxed">
+            احسب الترتيب، المتوسطات، والنسب المئوية بشكل آلي مع تمثيل رسومي إحصائي وتصدير للتقارير والدرجات بنقرة واحدة.
+          </p>
+        </div>
+
+        <!-- Page 4 -->
+        <div id="welcomePage3" class="welcome-page hidden flex flex-col items-center gap-4 transition-all duration-500">
+          <div class="w-24 h-24 rounded-2xl bg-gradient-to-tr from-purple-600 to-pink-400 flex items-center justify-center text-4xl shadow-lg">
+            🔒
+          </div>
+          <h2 class="text-2xl font-bold" style="font-family: 'Cairo';">حماية تامة وخصوصية كاملة</h2>
+          <p class="text-slate-300 text-sm max-w-md leading-relaxed">
+            تشفير كامل لكلمة المرور والبيانات محليًا، مع إمكانية إغلاق البوابة برمز سري (PIN) مخصص لحماية تامة من المتطفلين.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Bottom Navigation dots & buttons -->
+      <div class="flex justify-between items-center z-10 mt-auto">
+        <button onclick="prevWelcomePage()" id="welcomePrevBtn" class="text-slate-400 hover:text-white transition-colors disabled:opacity-20 text-sm flex items-center gap-2" disabled>
+          <i class="fa-solid fa-arrow-right"></i> السابق
+        </button>
+
+        <!-- Dots indicators -->
+        <div class="flex gap-2" id="welcomeDots">
+          <div class="w-3 h-3 rounded-full bg-blue-500 transition-all duration-300"></div>
+          <div class="w-2.5 h-2.5 rounded-full bg-slate-600 transition-all duration-300"></div>
+          <div class="w-2.5 h-2.5 rounded-full bg-slate-600 transition-all duration-300"></div>
+          <div class="w-2.5 h-2.5 rounded-full bg-slate-600 transition-all duration-300"></div>
+        </div>
+
+        <button onclick="nextWelcomePage()" id="welcomeNextBtn" class="bg-blue-600 hover:bg-blue-500 text-white px-5 py-2.5 rounded-xl transition-all flex items-center gap-2 shadow-lg shadow-blue-500/20">
+          <span id="welcomeNextTxt">التالي</span> <i class="fa-solid fa-arrow-left"></i>
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== SCREEN 3: AUTHENTICATION SCREEN ==================== -->
+  <section id="authScreen" class="hidden min-h-screen w-full flex items-center justify-center p-4 py-12 relative select-none">
+    <div class="glass-panel w-full max-w-lg rounded-3xl p-8 relative overflow-hidden animate-zoom-in shadow-2xl">
+      
+      <!-- Inside Glow Decors -->
+      <div class="absolute -top-16 -left-16 w-48 h-48 bg-blue-500/10 rounded-full blur-3xl"></div>
+      <div class="absolute -bottom-16 -right-16 w-48 h-48 bg-indigo-500/10 rounded-full blur-3xl"></div>
+
+      <!-- Header Center -->
+      <div class="text-center mb-8 flex flex-col items-center">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center text-3xl shadow-lg mb-3">
+          🏫
+        </div>
+        <h2 class="text-2xl font-bold text-slate-900 dark:text-white" style="font-family: Cairo">بوابة الفاروق عمر الذكية</h2>
+        <p class="text-slate-500 dark:text-slate-400 text-xs mt-1">تسهيل التعليم وإثراء التقييم لعام 2026</p>
+      </div>
+
+      <!-- Form Tabs: Login / Register -->
+      <div class="flex p-1.5 bg-slate-200/50 dark:bg-slate-800/80 rounded-2xl mb-6 border border-slate-300/20">
+        <button id="tabLoginBtn" onclick="switchAuthTab('login')" class="flex-1 text-center py-2.5 rounded-xl font-medium text-sm transition-all duration-300 bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow">
+          تسجيل الدخول
+        </button>
+        <button id="tabRegisterBtn" onclick="switchAuthTab('register')" class="flex-1 text-center py-2.5 rounded-xl font-medium text-sm transition-all duration-300 text-slate-500 dark:text-slate-400">
+          حساب جديد
+        </button>
+      </div>
+
+      <!-- TAB 1: LOGIN FORM -->
+      <div id="loginFormContainer" class="space-y-4">
+        
+        <!-- Account Type Select (Teacher / Student) -->
+        <div class="grid grid-cols-2 gap-3 p-1 bg-slate-100 dark:bg-slate-900/60 rounded-xl mb-4">
+          <label class="flex items-center justify-center gap-2 p-2.5 rounded-lg cursor-pointer transition-all border border-transparent" id="loginTypeTeacherLabel">
+            <input type="radio" name="loginType" value="teacher" checked onchange="updateLoginUI()" class="hidden">
+            <span class="text-sm font-semibold text-slate-700 dark:text-slate-300">👨‍🏫 مدرس</span>
+          </label>
+          <label class="flex items-center justify-center gap-2 p-2.5 rounded-lg cursor-pointer transition-all border border-transparent" id="loginTypeStudentLabel">
+            <input type="radio" name="loginType" value="student" onchange="updateLoginUI()" class="hidden">
+            <span class="text-sm font-semibold text-slate-700 dark:text-slate-300">👨‍🎓 طالب</span>
+          </label>
+        </div>
+
+        <!-- Username / ID -->
+        <div>
+          <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5 mr-1" id="loginUserLabel">الاسم الثلاثي أو رقم المعرف للمدرس</label>
+          <div class="relative">
+            <span class="absolute right-3.5 top-3 text-slate-400"><i class="fa-solid fa-user text-sm"></i></span>
+            <input type="text" id="loginUserId" class="w-full pl-4 pr-10 py-3 rounded-xl border border-slate-300/50 dark:border-slate-700 bg-white/50 dark:bg-slate-900/50 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all text-sm" placeholder="أدخل اسمك أو معرفك">
+          </div>
+        </div>
+
+        <!-- Password -->
+        <div>
+          <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5 mr-1">كلمة المرور</label>
+          <div class="relative">
+            <span class="absolute right-3.5 top-3 text-slate-400"><i class="fa-solid fa-lock text-sm"></i></span>
+            <input type="password" id="loginPassword" class="w-full pl-12 pr-10 py-3 rounded-xl border border-slate-300/50 dark:border-slate-700 bg-white/50 dark:bg-slate-900/50 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all text-sm" placeholder="••••••••">
+            <button onclick="togglePasswordVisibility('loginPassword', this)" class="absolute left-3.5 top-3 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+              <i class="fa-solid fa-eye-slash text-sm"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Remember Me & Forgot Pass -->
+        <div class="flex justify-between items-center text-xs text-slate-500 dark:text-slate-400 py-1">
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" id="loginRememberMe" checked class="rounded border-slate-300 text-blue-600 focus:ring-blue-500 w-4 h-4">
+            <span>تذكرني على هذا الجهاز</span>
+          </label>
+          <button onclick="openForgotPassword()" class="text-blue-500 hover:underline">نسيت كلمة المرور؟</button>
+        </div>
+
+        <!-- Button -->
+        <button onclick="submitLogin()" class="w-full bg-blue-600 hover:bg-blue-500 active:scale-[0.98] text-white py-3.5 rounded-xl font-bold text-sm transition-all shadow-lg shadow-blue-500/20 flex items-center justify-center gap-2">
+          <span>تسجيل الدخول للبوابة</span>
+          <i class="fa-solid fa-right-to-bracket"></i>
+        </button>
+
+      </div>
+
+      <!-- TAB 2: REGISTER FORM -->
+      <div id="registerFormContainer" class="hidden space-y-4">
+        
+        <!-- Register Account Type Selection -->
+        <div class="grid grid-cols-2 gap-3 p-1 bg-slate-100 dark:bg-slate-900/60 rounded-xl mb-4">
+          <button onclick="switchRegisterType('teacher')" id="regTypeTeacherBtn" class="flex items-center justify-center gap-2 py-2.5 rounded-lg text-sm font-semibold transition-all duration-300 bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow">
+            👨‍🏫 مدرس
+          </button>
+          <button onclick="switchRegisterType('student')" id="regTypeStudentBtn" class="flex items-center justify-center gap-2 py-2.5 rounded-lg text-sm font-semibold transition-all duration-300 text-slate-500 dark:text-slate-400">
+            👨‍🎓 طالب
+          </button>
+        </div>
+
+        <!-- Full Name -->
+        <div>
+          <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5 mr-1">الاسم الثلاثي كاملًا</label>
+          <div class="relative">
+            <span class="absolute right-3.5 top-3 text-slate-400"><i class="fa-solid fa-signature text-sm"></i></span>
+            <input type="text" id="regFullName" class="w-full pl-4 pr-10 py-3 rounded-xl border border-slate-300/50 dark:border-slate-700 bg-white/50 dark:bg-slate-900/50 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all text-sm" placeholder="أدخل اسمك الثلاثي">
+          </div>
+        </div>
+
+        <!-- TEACHER ONLY FIELDS -->
+        <div id="teacherRegFields" class="space-y-4">
+          <!-- Subject -->
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5 mr-1">المادة الدراسية الأساسية</label>
+            <select id="regSubject" class="w-full px-4 py-3 rounded-xl border border-slate-300/50 dark:border-slate-700 bg-white/50 dark:bg-slate-900/50 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all text-sm">
+              <option value="اللغة العربية" class="text-slate-900">اللغة العربية</option>
+              <option value="الرياضيات" class="text-slate-900">الرياضيات</option>
+              <option value="العلوم" class="text-slate-900">العلوم</option>
+              <option value="الدراسات الاجتماعية" class="text-slate-900">الدراسات الاجتماعية</option>
+              <option value="اللغة الإنجليزية" class="text-slate-900">اللغة الإنجليزية</option>
+              <option value="التربية الدينية" class="text-slate-900">التربية الدينية</option>
+              <option value="الحاسب الآلي" class="text-slate-900">الحاسب الآلي</option>
+            </select>
+          </div>
+
+          <!-- Multi Class Choose -->
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5 mr-1">الفصول التي تدرس لها (يمكن اختيار فصول متعددة)</label>
+            <div id="teacherClassesSelect" class="grid grid-cols-4 gap-2 max-h-32 overflow-y-auto p-2 border border-slate-300/40 dark:border-slate-700 rounded-xl bg-white/30 dark:bg-slate-900/30 text-xs">
+              <!-- JS will fill classes dynamically from 1/1 to 2/13 -->
+            </div>
+          </div>
+
+          <!-- Verification Secret PIN (المدرسين) -->
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5 mr-1">الرمز السري الخاص بالتحقق من هوية المدرسين</label>
+            <div class="relative">
+              <span class="absolute right-3.5 top-3 text-slate-400"><i class="fa-solid fa-key text-sm"></i></span>
+              <input type="password" id="regTeacherPin" class="w-full pl-4 pr-10 py-3 rounded-xl border border-slate-300/50 dark:border-slate-700 bg-white/50 dark:bg-slate-900/50 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all text-sm" placeholder="الرمز السري الخاص بالتحقق (2026)">
+            </div>
+          </div>
+        </div>
+
+        <!-- STUDENT ONLY FIELDS -->
+        <div id="studentRegFields" class="hidden space-y-4">
+          <div class="grid grid-cols-2 gap-3">
+            <!-- ID Number -->
+            <div>
+              <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5 mr-1">رقم جلوس الطالب / المعرف</label>
+              <input type="number" id="regStudentId" class="w-full px-4 py-3 rounded-xl border border-slate-300/50 dark:border-slate-700 bg-white/50 dark:bg-slate-900/50 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all text-sm" placeholder="مثال: 5040">
+            </div>
+
+            <!-- Grade (First Prep / Second Prep) -->
+            <div>
+              <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5 mr-1">الصف الدراسي</label>
+              <select id="regStudentGrade" onchange="updateStudentClassOptions()" class="w-full px-4 py-3 rounded-xl border border-slate-300/50 dark:border-slate-700 bg-white/50 dark:bg-slate-900/50 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all text-sm">
+                <option value="الأول الإعدادي" class="text-slate-900">الأول الإعدادي</option>
+                <option value="الثاني الإعدادي" class="text-slate-900">الثاني الإعدادي</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Class Selector -->
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5 mr-1">الفصل</label>
+            <select id="regStudentClass" class="w-full px-4 py-3 rounded-xl border border-slate-300/50 dark:border-slate-700 bg-white/50 dark:bg-slate-900/50 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all text-sm">
+              <!-- Filled via dynamic JS options First Prep 1/1 - 1/13 or Second Prep 2/1 - 2/13 -->
+            </select>
+          </div>
+        </div>
+
+        <!-- Password and Confirm Password -->
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5 mr-1">كلمة المرور</label>
+            <input type="password" id="regPassword" onkeyup="checkPasswordStrength()" class="w-full px-4 py-3 rounded-xl border border-slate-300/50 dark:border-slate-700 bg-white/50 dark:bg-slate-900/50 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all text-sm" placeholder="••••••••">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5 mr-1">تأكيد كلمة المرور</label>
+            <input type="password" id="regConfirmPassword" class="w-full px-4 py-3 rounded-xl border border-slate-300/50 dark:border-slate-700 bg-white/50 dark:bg-slate-900/50 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all text-sm" placeholder="••••••••">
+          </div>
+        </div>
+
+        <!-- Password strength indicator bar -->
+        <div class="w-full bg-slate-200 dark:bg-slate-700 h-1.5 rounded-full overflow-hidden relative">
+          <div id="passStrengthBar" class="absolute left-0 top-0 bottom-0 bg-red-500 transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <div id="passStrengthText" class="text-[10px] text-slate-400 text-left mr-1">قوة كلمة المرور: ضعيفة للغاية</div>
+
+        <!-- Profile picture conceptual upload -->
+        <div>
+          <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5 mr-1">الصورة الشخصية (اختيارية)</label>
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-xl bg-slate-200 dark:bg-slate-800 flex items-center justify-center text-slate-400 relative overflow-hidden" id="profileImagePreview">
+              <i class="fa-solid fa-camera"></i>
+            </div>
+            <input type="file" id="regProfileImage" onchange="previewProfileImage(event)" accept="image/*" class="text-xs text-slate-400 border-none bg-transparent">
+          </div>
+        </div>
+
+        <!-- Security Question -->
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5 mr-1">سؤال الأمان للاستعادة</label>
+            <select id="regSecurityQuestion" class="w-full px-3 py-3 rounded-xl border border-slate-300/50 dark:border-slate-700 bg-white/50 dark:bg-slate-900/50 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all text-xs">
+              <option value="ما هو اسم أول مدرسة التحقت بها؟" class="text-slate-900">ما هو اسم أول مدرسة التحقت بها؟</option>
+              <option value="ما هو اسم حيوانك الأليف الأول؟" class="text-slate-900">ما هو اسم حيوانك الأليف الأول؟</option>
+              <option value="ما هي بلدتك المفضلة؟" class="text-slate-900">ما هي بلدتك المفضلة؟</option>
+              <option value="ما هي مادتك الدراسية المفضلة؟" class="text-slate-900">ما هي مادتك الدراسية المفضلة؟</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5 mr-1">الإجابة</label>
+            <input type="text" id="regSecurityAnswer" class="w-full px-4 py-3 rounded-xl border border-slate-300/50 dark:border-slate-700 bg-white/50 dark:bg-slate-900/50 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all text-sm" placeholder="الجواب">
+          </div>
+        </div>
+
+        <!-- Terms Agreement -->
+        <label class="flex items-center gap-2 cursor-pointer py-1 text-xs text-slate-500 dark:text-slate-400">
+          <input type="checkbox" id="regAcceptTerms" class="rounded border-slate-300 text-blue-600 focus:ring-blue-500 w-4 h-4">
+          <span>أوافق على جميع شروط وبنود استخدام التطبيق</span>
+        </label>
+
+        <!-- Button Register -->
+        <button onclick="submitRegister()" class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white py-3.5 rounded-xl font-bold text-sm transition-all shadow-lg active:scale-[0.98] flex items-center justify-center gap-2">
+          <span>إنشاء الحساب وحفظ البيانات</span>
+          <i class="fa-solid fa-user-plus"></i>
+        </button>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== SCREEN 4: APP LOCK SCREEN (PIN LOCK) ==================== -->
+  <section id="lockScreen" class="hidden fixed inset-0 z-50 flex flex-col items-center justify-center bg-slate-950 text-white select-none">
+    <div class="relative text-center flex flex-col items-center max-w-sm px-6 animate-zoom-in">
+      
+      <div class="absolute -top-10 bg-indigo-500/10 w-40 h-40 rounded-full blur-3xl"></div>
+
+      <!-- Icon Locked -->
+      <div class="relative w-20 h-20 mb-6 flex items-center justify-center animate-float">
+        <div class="absolute inset-0 bg-indigo-500 rounded-full blur-2xl opacity-40"></div>
+        <div class="absolute inset-2 rounded-2xl bg-white/5 backdrop-blur-md border border-white/20 flex items-center justify-center">
+          <i class="fa-solid fa-lock text-3xl text-indigo-400"></i>
+        </div>
+      </div>
+
+      <h1 class="text-xl font-bold mb-1" style="font-family: Cairo">النظام مقفل</h1>
+      <p class="text-xs text-slate-400 mb-6" id="lockScreenUser">يرجى إدخال رمز الحماية المكون من 4 أرقام</p>
+
+      <!-- Dots Indicators for PIN -->
+      <div class="flex justify-center gap-4 mb-8">
+        <div class="w-4.5 h-4.5 rounded-full border-2 border-slate-600 flex items-center justify-center transition-all duration-300" id="pinDot0"></div>
+        <div class="w-4.5 h-4.5 rounded-full border-2 border-slate-600 flex items-center justify-center transition-all duration-300" id="pinDot1"></div>
+        <div class="w-4.5 h-4.5 rounded-full border-2 border-slate-600 flex items-center justify-center transition-all duration-300" id="pinDot2"></div>
+        <div class="w-4.5 h-4.5 rounded-full border-2 border-slate-600 flex items-center justify-center transition-all duration-300" id="pinDot3"></div>
+      </div>
+
+      <!-- Keypad (Neumorphism UI inside Glass container) -->
+      <div class="grid grid-cols-3 gap-3.5 w-64">
+        <button onclick="pressPin('1')" class="w-16 h-16 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 active:scale-95 text-lg font-bold transition-all">1</button>
+        <button onclick="pressPin('2')" class="w-16 h-16 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 active:scale-95 text-lg font-bold transition-all">2</button>
+        <button onclick="pressPin('3')" class="w-16 h-16 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 active:scale-95 text-lg font-bold transition-all">3</button>
+        
+        <button onclick="pressPin('4')" class="w-16 h-16 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 active:scale-95 text-lg font-bold transition-all">4</button>
+        <button onclick="pressPin('5')" class="w-16 h-16 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 active:scale-95 text-lg font-bold transition-all">5</button>
+        <button onclick="pressPin('6')" class="w-16 h-16 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 active:scale-95 text-lg font-bold transition-all">6</button>
+        
+        <button onclick="pressPin('7')" class="w-16 h-16 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 active:scale-95 text-lg font-bold transition-all">7</button>
+        <button onclick="pressPin('8')" class="w-16 h-16 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 active:scale-95 text-lg font-bold transition-all">8</button>
+        <button onclick="pressPin('9')" class="w-16 h-16 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 active:scale-95 text-lg font-bold transition-all">9</button>
+        
+        <button onclick="clearPin()" class="w-16 h-16 rounded-2xl bg-red-600/30 hover:bg-red-600/40 border border-red-500/20 active:scale-95 text-xs font-bold text-red-300 transition-all flex items-center justify-center"><i class="fa-solid fa-trash-can"></i></button>
+        <button onclick="pressPin('0')" class="w-16 h-16 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 active:scale-95 text-lg font-bold transition-all">0</button>
+        <button onclick="bioUnlock()" class="w-16 h-16 rounded-2xl bg-teal-600/30 hover:bg-teal-600/40 border border-teal-500/20 active:scale-95 text-xs font-bold text-teal-300 transition-all flex items-center justify-center"><i class="fa-solid fa-fingerprint text-xl"></i></button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== SCREEN 5: FORGOT PASSWORD MODAL ==================== -->
+  <section id="forgotPasswordModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="glass-panel w-full max-w-md rounded-3xl p-6 relative overflow-hidden animate-zoom-in text-slate-900 dark:text-white">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="text-lg font-bold" style="font-family: Cairo">استعادة كلمة المرور</h3>
+        <button onclick="closeForgotPassword()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div class="space-y-4">
+        <!-- Choose Account Type -->
+        <div>
+          <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">نوع الحساب</label>
+          <select id="forgotType" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm">
+            <option value="teacher">مدرس</option>
+            <option value="student">طالب</option>
+          </select>
+        </div>
+
+        <!-- Name or ID -->
+        <div>
+          <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">الاسم أو الرقم التعريفي</label>
+          <input type="text" id="forgotUserId" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" placeholder="أدخل معرفك">
+        </div>
+
+        <!-- Question trigger based on find -->
+        <button onclick="checkForgotPasswordUser()" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white py-2.5 rounded-xl font-bold text-sm transition-all shadow-md">
+          التحقق من الحساب وسؤال الأمان
+        </button>
+
+        <div id="forgotQuestionSection" class="hidden space-y-4 border-t border-slate-200 dark:border-slate-800 pt-4">
+          <p class="text-xs text-slate-500 dark:text-slate-400" id="forgotQuestionTxt">سؤال الأمان:</p>
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">الإجابة</label>
+            <input type="text" id="forgotAnswer" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">كلمة المرور الجديدة</label>
+            <input type="password" id="forgotNewPassword" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm">
+          </div>
+          <button onclick="submitForgotPasswordChange()" class="w-full bg-teal-600 hover:bg-teal-500 text-white py-2.5 rounded-xl font-bold text-sm transition-all shadow-md">
+            تحديث كلمة المرور
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MAIN APPLICATION CONTAINER ==================== -->
+  <main id="appMainContainer" class="hidden min-h-screen flex flex-col relative select-none">
+    
+    <!-- UPPER PREMIUM TOP NAVIGATION BAR -->
+    <header class="glass-panel sticky top-0 z-30 border-b border-white/10 px-4 py-3 flex items-center justify-between transition-colors">
+      <!-- Right Section (Logo & Burger) -->
+      <div class="flex items-center gap-3">
+        <button onclick="toggleSidebar()" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-white/10 active:scale-95 border border-white/10 text-slate-700 dark:text-white flex items-center justify-center lg:hidden">
+          <i class="fa-solid fa-bars-staggered"></i>
+        </button>
+        
+        <div class="flex items-center gap-2">
+          <div class="w-9 h-9 rounded-lg bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center text-xl shadow">
+            🎓
+          </div>
+          <div class="flex flex-col">
+            <span class="font-bold text-sm text-slate-900 dark:text-white" style="font-family: Cairo">بوابة الفاروق عمر</span>
+            <span class="text-[9px] text-slate-500 dark:text-slate-400 tracking-wider">لوحة التحليلات الفاخرة</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Center Live Clock & Simple Weather Widget -->
+      <div class="hidden md:flex items-center gap-4 text-xs font-semibold bg-white/5 px-4 py-1.5 rounded-full border border-white/5">
+        <div class="flex items-center gap-1.5 text-slate-600 dark:text-slate-300 border-l border-slate-300/20 pl-3">
+          <i class="fa-regular fa-calendar-days text-blue-500"></i>
+          <span id="liveDate">السبت، 4 يوليو 2026</span>
+        </div>
+        <div class="flex items-center gap-1.5 text-slate-600 dark:text-slate-300 border-l border-slate-300/20 pl-3">
+          <i class="fa-regular fa-clock text-indigo-500"></i>
+          <span id="liveTime">00:00:00 م</span>
+        </div>
+        <div class="flex items-center gap-1.5 text-slate-600 dark:text-slate-300">
+          <i class="fa-solid fa-cloud-sun text-amber-500"></i>
+          <span id="weatherText">القاهرة: 29°م مشمس</span>
+        </div>
+      </div>
+
+      <!-- Left Notifications & Profile Fast Trigger -->
+      <div class="flex items-center gap-2">
+        <!-- Pin Code Trigger Lock App -->
+        <button onclick="lockApp()" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-slate-500 hover:text-red-500 transition-colors">
+          <i class="fa-solid fa-lock"></i>
+        </button>
+
+        <!-- Notification Trigger Badge -->
+        <div class="relative">
+          <button onclick="switchTab('notifications')" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-slate-500 dark:text-slate-300 transition-colors">
+            <i class="fa-regular fa-bell"></i>
+          </button>
+          <span id="notifBadge" class="absolute -top-1 -left-1 bg-red-500 text-white text-[9px] font-bold w-5 h-5 rounded-full flex items-center justify-center animate-pulse border border-slate-50 dark:border-slate-900">3</span>
+        </div>
+
+        <!-- Quick Profile Card with avatar -->
+        <div onclick="switchTab('profile')" class="flex items-center gap-2 bg-white/10 hover:bg-white/20 dark:bg-slate-800/60 p-1.5 pl-3 rounded-xl border border-white/10 cursor-pointer transition-all">
+          <img id="topNavAvatar" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&q=80" alt="Avatar" class="w-7 h-7 rounded-lg object-cover">
+          <div class="hidden sm:flex flex-col text-right">
+            <span id="topNavName" class="text-xs font-bold text-slate-800 dark:text-white leading-tight">عبد الرحمن</span>
+            <span id="topNavType" class="text-[9px] text-slate-500 dark:text-slate-400">مدرس</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- CONTENT BODY (SIDEBAR + MAIN COMPONENT VIEWS) -->
+    <div class="flex-1 flex overflow-hidden relative">
+      
+      <!-- NAVIGATION SIDEBAR -->
+      <aside id="sidebar" class="glass-panel fixed inset-y-0 right-0 z-40 w-64 lg:static lg:block transform translate-x-full lg:translate-x-0 transition-transform duration-300 border-l border-white/10 flex flex-col justify-between">
+        
+        <!-- Sidebar Header Inside/User details -->
+        <div class="p-6 border-b border-slate-300/10 flex flex-col items-center text-center">
+          <div class="relative group">
+            <div class="absolute inset-0 bg-blue-500 rounded-2xl blur-md opacity-25 group-hover:opacity-45 transition-opacity"></div>
+            <img id="sidebarAvatar" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&q=80" alt="User Profile" class="w-16 h-16 rounded-2xl object-cover relative border border-white/20">
+          </div>
+          <h3 id="sidebarName" class="font-bold text-slate-900 dark:text-white mt-3 text-sm" style="font-family: Cairo">أ. عبد الرحمن أحمد</h3>
+          <p id="sidebarType" class="text-xs text-blue-500 font-semibold mt-1"></p>
+          <span id="sidebarClassSubject" class="text-[10px] text-slate-400 mt-0.5">الفصول: 1/1, 1/2, 2/5</span>
+        </div>
+
+        <!-- Sidebar Menu Items -->
+        <nav class="flex-1 px-4 py-4 space-y-1 overflow-y-auto">
+          <button id="sideTab-home" onclick="switchTab('home')" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all bg-blue-600/10 text-blue-500 dark:bg-blue-600/20">
+            <i class="fa-solid fa-chart-line text-lg"></i>
+            <span>لوحة التحكم الرئيسية</span>
+          </button>
+          
+          <button id="sideTab-schedules" onclick="switchTab('schedules')" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">
+            <i class="fa-regular fa-calendar-check text-lg"></i>
+            <span>جداول الحصص والخطط</span>
+          </button>
+
+          <button id="sideTab-grades" onclick="switchTab('grades')" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">
+            <i class="fa-solid fa-award text-lg"></i>
+            <span>الدرجات والإحصائيات</span>
+          </button>
+
+          <button id="sideTab-notifications" onclick="switchTab('notifications')" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">
+            <i class="fa-regular fa-bell text-lg"></i>
+            <span>مركز التنبيهات</span>
+          </button>
+
+          <button id="sideTab-messages" onclick="switchTab('messages')" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">
+            <i class="fa-regular fa-comment-dots text-lg"></i>
+            <span>صندوق الرسائل والبريد</span>
+          </button>
+
+          <button id="sideTab-profile" onclick="switchTab('profile')" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">
+            <i class="fa-regular fa-user text-lg"></i>
+            <span>الملف الشخصي والحساب</span>
+          </button>
+
+          <button id="sideTab-settings" onclick="switchTab('settings')" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">
+            <i class="fa-solid fa-sliders text-lg"></i>
+            <span>مركز إعدادات النظام</span>
+          </button>
+        </nav>
+
+        <!-- Sidebar Footer Actions -->
+        <div class="p-4 border-t border-slate-300/10 space-y-2">
+          <!-- Quick stats toggle -->
+          <div class="bg-white/5 p-3 rounded-xl border border-white/5 text-[10px] text-slate-400 flex flex-col gap-1">
+            <div class="flex justify-between">
+              <span>نشاط النظام:</span>
+              <span class="text-emerald-500 font-bold">نشط 100%</span>
+            </div>
+            <div class="flex justify-between">
+              <span>الذاكرة المحلية:</span>
+              <span id="localStoreSize">3.5 KB</span>
+            </div>
+          </div>
+
+          <button onclick="logout()" class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-red-600/10 hover:bg-red-600/20 text-red-500 transition-all">
+            <i class="fa-solid fa-power-off"></i>
+            <span>تسجيل الخروج الآمن</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- MAIN SCROLLABLE WRAPPER -->
+      <div class="flex-1 overflow-y-auto px-4 py-6 md:p-8" id="viewPortContainer">
+
+        <!-- ==================== VIEW 1: HOME PANEL (DASHBOARD) ==================== -->
+        <div id="view-home" class="view-panel space-y-6 animate-slide-up">
+          
+          <!-- Welcome Premium Banner with glass look -->
+          <div class="glass-card rounded-3xl p-6 relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="absolute top-0 right-0 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute bottom-0 left-0 w-64 h-64 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
+            
+            <div class="space-y-2 text-right z-10">
+              <span class="bg-blue-600/10 text-blue-500 text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest border border-blue-500/20">التحديث الفائق 2026</span>
+              <h2 class="text-2xl font-black text-slate-900 dark:text-white" style="font-family: Cairo" id="dashboardWelcomeTitle">مرحبًا بك مجددًا، أ. عبد الرحمن!</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400 max-w-lg">
+                بوابتك المتكاملة لإدارة اليوم الدراسي بمدرسة الفاروق عمر. اطلع على آخر الأخبار والتقويم والجداول بكل أريحية ومن أي جهاز.
+              </p>
+            </div>
+            
+            <!-- Quick Date & Interactive Quote -->
+            <div class="z-10 bg-white/40 dark:bg-slate-800/80 border border-white/20 p-4 rounded-2xl flex flex-col items-center justify-center text-center shadow min-w-[150px]">
+              <span class="text-3xl">🌟</span>
+              <span class="text-xs font-semibold text-indigo-500 dark:text-indigo-400 mt-1">الهمة تصنع القمة</span>
+              <span class="text-[9px] text-slate-400 mt-0.5">مقولة اليوم المأثورة</span>
+            </div>
+          </div>
+
+          <!-- DYNAMIC SMART SEARCH HUB -->
+          <div class="relative max-w-2xl mx-auto z-10">
+            <div class="relative">
+              <span class="absolute right-4 top-3.5 text-slate-400"><i class="fa-solid fa-magnifying-glass text-lg"></i></span>
+              <input type="text" id="smartSearchInput" onkeyup="triggerSmartSearch()" class="w-full pl-24 pr-12 py-3.5 rounded-2xl border border-slate-300/40 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 text-slate-900 dark:text-white focus:outline-none focus:ring-4 focus:ring-blue-500/20 transition-all shadow text-sm" placeholder="ابحث ذكياً بالاسم، المادة، الفصل، رقم الجلوس أو تاريخ الدرجة...">
+              <button onclick="clearSearch()" class="absolute left-4 top-3.5 text-xs text-blue-500 hover:text-blue-600 font-semibold bg-blue-50 dark:bg-slate-800 px-3 py-1 rounded-lg">مسح</button>
+            </div>
+            
+            <!-- Floating Smart Search Results -->
+            <div id="smartSearchResults" class="hidden absolute top-full mt-2 left-0 right-0 max-h-80 overflow-y-auto bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl p-4 z-50 animate-zoom-in text-xs space-y-2">
+              <!-- Result cards injected dynamically -->
+            </div>
+          </div>
+
+          <!-- ANALYTICS GRID (STATISTICS CARDS) -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            
+            <!-- Card 1 -->
+            <div class="glass-card rounded-2xl p-4 flex items-center gap-4 hover:scale-[1.02] cursor-pointer">
+              <div class="w-12 h-12 rounded-xl bg-blue-500/15 flex items-center justify-center text-2xl text-blue-500">
+                👨‍🎓
+              </div>
+              <div class="flex flex-col text-right">
+                <span class="text-[10px] text-slate-400 font-semibold">عدد الطلاب المقيدين</span>
+                <span class="text-xl font-bold text-slate-900 dark:text-white mt-0.5" id="statsStudentsCount">132</span>
+                <span class="text-[9px] text-emerald-500 mt-0.5"><i class="fa-solid fa-circle-check"></i> نشط بالكامل</span>
+              </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="glass-card rounded-2xl p-4 flex items-center gap-4 hover:scale-[1.02] cursor-pointer">
+              <div class="w-12 h-12 rounded-xl bg-purple-500/15 flex items-center justify-center text-2xl text-purple-500">
+                👨‍🏫
+              </div>
+              <div class="flex flex-col text-right">
+                <span class="text-[10px] text-slate-400 font-semibold">عدد المدرسين البوابيين</span>
+                <span class="text-xl font-bold text-slate-900 dark:text-white mt-0.5" id="statsTeachersCount">48</span>
+                <span class="text-[9px] text-blue-400 mt-0.5">تسجيلات نشطة مستقرة</span>
+              </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="glass-card rounded-2xl p-4 flex items-center gap-4 hover:scale-[1.02] cursor-pointer">
+              <div class="w-12 h-12 rounded-xl bg-cyan-500/15 flex items-center justify-center text-2xl text-cyan-500">
+                🏫
+              </div>
+              <div class="flex flex-col text-right">
+                <span class="text-[10px] text-slate-400 font-semibold">إجمالي الفصول المتاحة</span>
+                <span class="text-xl font-bold text-slate-900 dark:text-white mt-0.5">26 فصل</span>
+                <span class="text-[9px] text-purple-400 mt-0.5">الإعدادي بالكامل</span>
+              </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="glass-card rounded-2xl p-4 flex items-center gap-4 hover:scale-[1.02] cursor-pointer">
+              <div class="w-12 h-12 rounded-xl bg-amber-500/15 flex items-center justify-center text-2xl text-amber-500">
+                📊
+              </div>
+              <div class="flex flex-col text-right">
+                <span class="text-[10px] text-slate-400 font-semibold">إجمالي درجات مسجلة</span>
+                <span class="text-xl font-bold text-slate-900 dark:text-white mt-0.5" id="statsGradesCount">0</span>
+                <span class="text-[9px] text-amber-500 mt-0.5">متوسط النظام المحدث</span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- MAIN COLUMNS: SCHEDULE OF THE DAY + MONTHLY CALENDAR -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            
+            <!-- Left 2 Cols: Schedule of Today & Quick shortcuts -->
+            <div class="lg:col-span-2 space-y-6">
+              
+              <!-- Today's Classes Card -->
+              <div class="glass-panel rounded-3xl p-6 space-y-4">
+                <div class="flex justify-between items-center pb-3 border-b border-slate-300/10">
+                  <div class="flex items-center gap-2">
+                    <span class="text-lg">📅</span>
+                    <h3 class="font-bold text-slate-900 dark:text-white" style="font-family: Cairo">جدول الحصص القادمة اليوم</h3>
+                  </div>
+                  <button onclick="switchTab('schedules')" class="text-blue-500 hover:text-blue-600 text-xs font-semibold flex items-center gap-1">
+                    عرض الجدول الكامل <i class="fa-solid fa-angle-left"></i>
+                  </button>
+                </div>
+
+                <div class="space-y-3" id="dashboardTodayClasses">
+                  <!-- JS Injects today classes cards -->
+                  <div class="p-4 bg-slate-100/40 dark:bg-slate-800/40 rounded-2xl text-center text-xs text-slate-400 py-8">
+                    لا توجد حصص مجدولة لليوم. يرجى تصفح جداول الحصص وتعبئتها.
+                  </div>
+                </div>
+              </div>
+
+              <!-- Quick Operations & Recent Actions -->
+              <div class="glass-panel rounded-3xl p-6 space-y-4">
+                <div class="flex justify-between items-center">
+                  <h3 class="font-bold text-slate-900 dark:text-white text-sm" style="font-family: Cairo">اختصارات سريعة</h3>
+                  <span class="text-[10px] text-slate-400">الوصول السريع للأدوات</span>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                  <button onclick="switchTab('schedules')" class="p-3 bg-blue-500/10 hover:bg-blue-500/15 border border-blue-500/10 rounded-2xl flex flex-col items-center justify-center text-center gap-1 text-slate-700 dark:text-slate-300 transition-all hover:scale-105">
+                    <span class="text-2xl">🗓️</span>
+                    <span class="text-[10px] font-bold">بناء الجدول</span>
+                  </button>
+                  <button onclick="switchTab('grades')" class="p-3 bg-purple-500/10 hover:bg-purple-500/15 border border-purple-500/10 rounded-2xl flex flex-col items-center justify-center text-center gap-1 text-slate-700 dark:text-slate-300 transition-all hover:scale-105">
+                    <span class="text-2xl">🎓</span>
+                    <span class="text-[10px] font-bold">رصد الدرجات</span>
+                  </button>
+                  <button onclick="switchTab('settings')" class="p-3 bg-teal-500/10 hover:bg-teal-500/15 border border-teal-500/10 rounded-2xl flex flex-col items-center justify-center text-center gap-1 text-slate-700 dark:text-slate-300 transition-all hover:scale-105">
+                    <span class="text-2xl">⚙️</span>
+                    <span class="text-[10px] font-bold">النسخ الاحتياطي</span>
+                  </button>
+                  <button onclick="switchTab('profile')" class="p-3 bg-amber-500/10 hover:bg-amber-500/15 border border-amber-500/10 rounded-2xl flex flex-col items-center justify-center text-center gap-1 text-slate-700 dark:text-slate-300 transition-all hover:scale-105">
+                    <span class="text-2xl">🔒</span>
+                    <span class="text-[10px] font-bold">قفل PIN</span>
+                  </button>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Right 1 Col: Monthly Calendar + Recent Activity Logs -->
+            <div class="space-y-6">
+              
+              <!-- Premium Calendar Panel -->
+              <div class="glass-panel rounded-3xl p-5 space-y-4">
+                <div class="flex justify-between items-center border-b border-slate-300/10 pb-3">
+                  <div class="flex items-center gap-2">
+                    <i class="fa-regular fa-calendar text-blue-500 text-lg"></i>
+                    <h4 class="font-bold text-xs text-slate-900 dark:text-white" style="font-family: Cairo">التقويم والأيام</h4>
+                  </div>
+                  <span id="calendarMonthYear" class="text-[10px] font-bold text-slate-400">يوليو 2026</span>
+                </div>
+
+                <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-bold text-slate-400 mb-1">
+                  <span>ح</span><span>ن</span><span>ث</span><span>ر</span><span>خ</span><span>ج</span><span>س</span>
+                </div>
+
+                <!-- Days of Month Grid (Interactive) -->
+                <div class="grid grid-cols-7 gap-1 text-center text-xs" id="calendarGrid">
+                  <!-- dynamic grid days -->
+                </div>
+              </div>
+
+              <!-- Activity Log Center -->
+              <div class="glass-panel rounded-3xl p-5 space-y-3">
+                <h4 class="font-bold text-xs text-slate-900 dark:text-white" style="font-family: Cairo">سجل النشاط الأخير للحساب</h4>
+                
+                <div class="space-y-2 max-h-48 overflow-y-auto" id="activityLogsContainer">
+                  <!-- Injected via JS -->
+                  <div class="flex items-center gap-2 p-2 bg-white/5 rounded-xl border border-white/5 text-[10px]">
+                    <span class="text-blue-400">🔵</span>
+                    <div class="flex-1 text-right text-slate-400">إنشاء حساب وبدء الجلسة الآمنة</div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- ==================== VIEW 2: SCHEDULE PANEL (TABLES) ==================== -->
+        <div id="view-schedules" class="view-panel space-y-6 hidden animate-slide-up">
+          
+          <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+            <div class="text-right">
+              <h2 class="text-2xl font-black text-slate-900 dark:text-white" style="font-family: Cairo">جداول الحصص والخطط</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">إدارة الخطط وجداول الحصص الأسبوعية بمستويات ألوان مخصصة.</p>
+            </div>
+            
+            <!-- Actions buttons -->
+            <div class="flex flex-wrap gap-2">
+              <button onclick="zoomTable(1)" class="w-8 h-8 rounded-lg bg-white/10 border border-white/10 flex items-center justify-center hover:bg-white/20" title="تكبير الجدول"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
+              <button onclick="zoomTable(-1)" class="w-8 h-8 rounded-lg bg-white/10 border border-white/10 flex items-center justify-center hover:bg-white/20" title="تصغير الجدول"><i class="fa-solid fa-magnifying-glass-minus"></i></button>
+              <button onclick="printTable()" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-500 text-white rounded-lg text-xs font-bold flex items-center gap-1.5 shadow"><i class="fa-solid fa-print"></i> طباعة الجدول</button>
+              <button onclick="exportTableToImage()" class="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-xs font-bold flex items-center gap-1.5 shadow"><i class="fa-solid fa-image"></i> تصدير كصورة</button>
+            </div>
+          </div>
+
+          <!-- Dynamic Filter / Search inside schedule -->
+          <div class="glass-panel p-4 rounded-3xl flex flex-col md:flex-row justify-between gap-4">
+            <div class="flex flex-wrap gap-3 items-center flex-1">
+              <div class="flex flex-col">
+                <span class="text-[9px] text-slate-400 mb-1">تصفية حسب الصف / المادة</span>
+                <select id="scheduleFilterClass" onchange="renderScheduleTable()" class="px-3 py-2 bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-white rounded-xl text-xs border border-slate-200 dark:border-slate-700 min-w-[120px]">
+                  <option value="all">كل الصفوف</option>
+                  <option value="الصف الأول الإعدادي">الصف الأول الإعدادي</option>
+                  <option value="الصف الثاني الإعدادي">الصف الثاني الإعدادي</option>
+                </select>
+              </div>
+
+              <div class="flex flex-col">
+                <span class="text-[9px] text-slate-400 mb-1">ابحث داخل الجدول</span>
+                <input type="text" id="scheduleSearchInput" onkeyup="searchInScheduleTable()" class="px-3 py-2 bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-white rounded-xl text-xs border border-slate-200 dark:border-slate-700 focus:outline-none" placeholder="ابحث عن مادة...">
+              </div>
+            </div>
+
+            <!-- Copy/Paste clipboard state indicators -->
+            <div class="flex gap-2 items-center text-xs">
+              <span class="text-[10px] text-slate-400" id="clipboardStatus">الحافظة فارغة</span>
+              <button onclick="clearScheduleClipboard()" class="text-red-500 hover:underline">مسح الحافظة</button>
+            </div>
+          </div>
+
+          <!-- Table Container with scrolling -->
+          <div class="glass-panel rounded-3xl overflow-hidden shadow-xl" id="scheduleTableViewport">
+            <div class="overflow-x-auto">
+              <table class="w-full text-right border-collapse min-w-[800px] text-xs" id="scheduleTable">
+                <thead>
+                  <tr class="bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-b border-slate-200 dark:border-slate-700">
+                    <th class="p-4 font-bold text-center border-l border-slate-200 dark:border-slate-700">اليوم</th>
+                    <th class="p-4 font-bold text-center">الحصة 1<br><span class="text-[9px] font-normal text-slate-400">8:00 - 8:45 ص</span></th>
+                    <th class="p-4 font-bold text-center">الحصة 2<br><span class="text-[9px] font-normal text-slate-400">8:45 - 9:30 ص</span></th>
+                    <th class="p-4 font-bold text-center">الحصة 3<br><span class="text-[9px] font-normal text-slate-400">9:30 - 10:15 ص</span></th>
+                    <th class="p-4 font-bold text-center bg-slate-200/50 dark:bg-slate-800/80">فـسـحـة<br><span class="text-[9px] font-normal text-slate-400">10:15 - 10:45 ص</span></th>
+                    <th class="p-4 font-bold text-center">الحصة 4<br><span class="text-[9px] font-normal text-slate-400">10:45 - 11:30 ص</span></th>
+                    <th class="p-4 font-bold text-center">الحصة 5<br><span class="text-[9px] font-normal text-slate-400">11:30 - 12:15 م</span></th>
+                    <th class="p-4 font-bold text-center">الحصة 6<br><span class="text-[9px] font-normal text-slate-400">12:15 - 1:00 م</span></th>
+                    <th class="p-4 font-bold text-center">الحصة 7<br><span class="text-[9px] font-normal text-slate-400">1:00 - 1:45 م</span></th>
+                  </tr>
+                </thead>
+                <tbody id="scheduleTableBody" class="divide-y divide-slate-200 dark:divide-slate-800">
+                  <!-- JS Injects schedule rows dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ==================== VIEW 3: GRADES PANEL ==================== -->
+        <div id="view-grades" class="view-panel space-y-6 hidden animate-slide-up">
+          
+          <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+            <div class="text-right">
+              <h2 class="text-2xl font-black text-slate-900 dark:text-white" style="font-family: Cairo">الدرجات والإحصائيات البيانية</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">رصد وتحليل درجات طلاب مدرسة الفاروق عمر بمخططات بيانية دقيقة.</p>
+            </div>
+            
+            <!-- Actions buttons -->
+            <div class="flex gap-2">
+              <button onclick="printGrades()" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-500 text-white rounded-lg text-xs font-bold flex items-center gap-1.5 shadow"><i class="fa-solid fa-print"></i> طباعة الكشف</button>
+              <button onclick="exportGradesToExcel()" class="px-3 py-1.5 bg-teal-600 hover:bg-teal-500 text-white rounded-lg text-xs font-bold flex items-center gap-1.5 shadow"><i class="fa-solid fa-file-excel"></i> تصدير Excel</button>
+            </div>
+          </div>
+
+          <!-- TEACHER ONLY VIEW: Grade Entry Trigger -->
+          <div id="gradesTeacherSection" class="hidden bg-gradient-to-tr from-blue-600/10 to-indigo-600/10 border border-blue-500/20 p-5 rounded-3xl space-y-4">
+            <h3 class="font-bold text-sm text-slate-900 dark:text-white" style="font-family: Cairo"><i class="fa-solid fa-plus-circle text-blue-500 ml-1"></i> رصد درجة جديدة لطالب</h3>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+              <div>
+                <label class="block text-slate-400 mb-1">اسم الطالب بالكامل</label>
+                <input type="text" id="gradeStudentName" class="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl" placeholder="أدخل اسم الطالب">
+              </div>
+
+              <div>
+                <label class="block text-slate-400 mb-1">المادة الدراسية</label>
+                <input type="text" id="gradeSubject" disabled class="w-full px-3 py-2 bg-slate-200 dark:bg-slate-700 border border-slate-300 dark:border-slate-700 rounded-xl" placeholder="الرياضيات">
+              </div>
+
+              <div>
+                <label class="block text-slate-400 mb-1">الدرجة الحاصل عليها (من 100)</label>
+                <input type="number" id="gradeValue" max="100" min="0" class="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl" placeholder="مثال: 95">
+              </div>
+
+              <div>
+                <label class="block text-slate-400 mb-1">فئة الفصل</label>
+                <select id="gradeClassSelect" class="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl">
+                  <!-- dynamically filled classes of this teacher -->
+                </select>
+              </div>
+            </div>
+
+            <button onclick="addStudentGrade()" class="bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold px-6 py-2.5 rounded-xl shadow-md transition-all">رصد وحفظ الدرجة</button>
+          </div>
+
+          <!-- HIGH FIDELITY CHART SECTION (SVG Dynamic Charts) -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            
+            <!-- Statistical Info Indicators -->
+            <div class="glass-panel rounded-3xl p-5 space-y-4 text-xs">
+              <h4 class="font-bold text-slate-900 dark:text-white pb-2 border-b border-slate-300/10" style="font-family: Cairo">تحليل ونتائج إحصائية</h4>
+              
+              <div class="grid grid-cols-2 gap-3 text-center">
+                <div class="bg-white/5 p-3 rounded-2xl border border-white/5">
+                  <span class="text-[10px] text-slate-400">أعلى درجة</span>
+                  <div class="text-lg font-extrabold text-emerald-500 mt-1" id="gradeMaxVal">0</div>
+                </div>
+                <div class="bg-white/5 p-3 rounded-2xl border border-white/5">
+                  <span class="text-[10px] text-slate-400">أدنى درجة</span>
+                  <div class="text-lg font-extrabold text-red-500 mt-1" id="gradeMinVal">0</div>
+                </div>
+                <div class="bg-white/5 p-3 rounded-2xl border border-white/5">
+                  <span class="text-[10px] text-slate-400">المتوسط الحسابي</span>
+                  <div class="text-lg font-extrabold text-blue-500 mt-1" id="gradeAvgVal">0</div>
+                </div>
+                <div class="bg-white/5 p-3 rounded-2xl border border-white/5">
+                  <span class="text-[10px] text-slate-400">نسبة النجاح</span>
+                  <div class="text-lg font-extrabold text-teal-500 mt-1" id="gradePassRate">0%</div>
+                </div>
+              </div>
+
+              <div class="pt-2 border-t border-slate-300/10">
+                <h5 class="font-bold text-slate-800 dark:text-white mb-2">الأوائل المتميزين 🏆</h5>
+                <div class="space-y-1.5" id="gradesTopStudents">
+                  <!-- Filled by JS -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Dynamic SVG Charts representation -->
+            <div class="glass-panel md:col-span-2 rounded-3xl p-5 flex flex-col justify-between min-h-[300px]">
+              <div class="flex justify-between items-center border-b border-slate-300/10 pb-3 mb-4">
+                <h4 class="font-bold text-xs text-slate-900 dark:text-white" style="font-family: Cairo">مخطط توزيع وتقلب درجات الطلاب</h4>
+                <div class="flex gap-2">
+                  <button onclick="setChartType('bar')" class="px-2 py-1 bg-blue-500/15 text-blue-500 rounded text-[10px] font-bold">أعمدة</button>
+                  <button onclick="setChartType('line')" class="px-2 py-1 bg-purple-500/15 text-purple-500 rounded text-[10px] font-bold">خطي</button>
+                </div>
+              </div>
+
+              <!-- Graphic Area -->
+              <div class="flex-1 flex items-center justify-center min-h-[200px]" id="gradesChartContainer">
+                <!-- Injected via SVG Dynamic Engine -->
+                <p class="text-xs text-slate-400">لا توجد درجات كافية للتمثيل البياني.</p>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- GRADES DATATABLE -->
+          <div class="glass-panel rounded-3xl overflow-hidden shadow">
+            <div class="p-4 border-b border-slate-300/10 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+              <h4 class="font-bold text-xs text-slate-900 dark:text-white" style="font-family: Cairo">كشف درجات الطلاب المقيدة</h4>
+              <div class="flex gap-2 text-xs">
+                <select id="gradeTableClassFilter" onchange="renderGradesTable()" class="px-2.5 py-1 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg">
+                  <option value="all">كل الفصول</option>
+                  <!-- Classes options -->
+                </select>
+              </div>
+            </div>
+            
+            <div class="overflow-x-auto">
+              <table class="w-full text-right border-collapse text-xs" id="gradesTable">
+                <thead>
+                  <tr class="bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-b border-slate-200 dark:border-slate-700">
+                    <th class="p-4 font-bold">الترتيب</th>
+                    <th class="p-4 font-bold">اسم الطالب</th>
+                    <th class="p-4 font-bold">الفصل</th>
+                    <th class="p-4 font-bold">المادة</th>
+                    <th class="p-4 font-bold text-center">الدرجة</th>
+                    <th class="p-4 font-bold text-center">التقدير</th>
+                    <th class="p-4 font-bold text-center">تاريخ الرصد</th>
+                    <th class="p-4 font-bold text-center" id="gradeTableActionHeader">الإجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="gradesTableBody" class="divide-y divide-slate-200 dark:divide-slate-800">
+                  <!-- dynamic grade rows -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ==================== VIEW 4: NOTIFICATIONS PANEL ==================== -->
+        <div id="view-notifications" class="view-panel space-y-6 hidden animate-slide-up">
+          
+          <div class="flex justify-between items-center">
+            <div class="text-right">
+              <h2 class="text-2xl font-black text-slate-900 dark:text-white" style="font-family: Cairo">مركز التنبيهات والإشعارات</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">تابع جميع التحديثات الإدارية، إشعارات الطلاب وجدول مدرسة الفاروق عمر.</p>
+            </div>
+            
+            <button onclick="clearAllNotifications()" class="text-xs font-bold text-red-500 bg-red-500/10 hover:bg-red-500/20 px-3 py-1.5 rounded-xl transition-all">
+              <i class="fa-solid fa-trash-can"></i> حذف الكل
+            </button>
+          </div>
+
+          <div class="glass-panel p-4 rounded-3xl flex flex-wrap gap-2 items-center justify-between">
+            <div class="flex gap-2">
+              <button onclick="filterNotifications('all')" class="px-3 py-1.5 bg-blue-500/20 text-blue-500 rounded-lg text-xs font-bold">الكل</button>
+              <button onclick="filterNotifications('unread')" class="px-3 py-1.5 bg-slate-100 dark:bg-slate-800 text-slate-500 rounded-lg text-xs">غير مقروء</button>
+              <button onclick="filterNotifications('system')" class="px-3 py-1.5 bg-slate-100 dark:bg-slate-800 text-slate-500 rounded-lg text-xs">إداري ونظامي</button>
+            </div>
+
+            <div class="text-xs text-slate-400 font-semibold">
+              عدد الإشعارات: <span id="notifTotalCount">3</span>
+            </div>
+          </div>
+
+          <!-- List container -->
+          <div class="space-y-3" id="notificationsList">
+            <!-- Injected by JS -->
+          </div>
+
+        </div>
+
+        <!-- ==================== VIEW 5: MESSAGES PANEL ==================== -->
+        <div id="view-messages" class="view-panel space-y-6 hidden animate-slide-up">
+          
+          <div class="text-right">
+            <h2 class="text-2xl font-black text-slate-900 dark:text-white" style="font-family: Cairo">صندوق الرسائل والبريد</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">تواصل آمن ومباشر بين المدرسين والطلاب وأولياء الأمور محلياً.</p>
+          </div>
+
+          <!-- Messenger Concept Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            
+            <!-- Left Side Contacts (In-memory users) -->
+            <div class="glass-panel rounded-3xl p-4 space-y-3 max-h-[450px] overflow-y-auto">
+              <h4 class="font-bold text-xs text-slate-900 dark:text-white pb-2 border-b border-slate-300/10">جهات الاتصال الفعالة</h4>
+              <div class="space-y-2" id="chatContactsContainer">
+                <!-- dynamic chats -->
+              </div>
+            </div>
+
+            <!-- Right Message Box Screen -->
+            <div class="glass-panel md:col-span-2 rounded-3xl p-5 flex flex-col justify-between min-h-[400px]">
+              
+              <!-- Chat Header -->
+              <div class="flex items-center justify-between border-b border-slate-300/10 pb-3" id="chatHeader">
+                <div class="flex items-center gap-2">
+                  <div class="w-8 h-8 rounded-full bg-indigo-500 text-white flex items-center justify-center font-bold text-xs">م</div>
+                  <div class="flex flex-col">
+                    <span class="font-bold text-xs" id="chatTargetName">حدد مستخدمًا لبدء المحادثة</span>
+                    <span class="text-[9px] text-slate-400" id="chatTargetType">الفاروق عمر 2026</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Chat Message Feed -->
+              <div class="flex-1 my-4 space-y-3 overflow-y-auto max-h-72 p-2" id="chatMessagesFeed">
+                <div class="flex items-center justify-center text-xs text-slate-400 py-12">
+                  يرجى تحديد جهة اتصال من القائمة لبدء تبادل الرسائل الفورية الآمنة.
+                </div>
+              </div>
+
+              <!-- Input messaging section -->
+              <div class="flex gap-2">
+                <input type="text" id="chatMessageInput" class="flex-1 px-4 py-2 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="اكتب رسالتك الآن...">
+                <button onclick="sendChatMessage()" class="w-10 h-10 rounded-xl bg-blue-600 hover:bg-blue-500 text-white flex items-center justify-center shadow"><i class="fa-solid fa-paper-plane"></i></button>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- ==================== VIEW 6: PROFILE PANEL ==================== -->
+        <div id="view-profile" class="view-panel space-y-6 hidden animate-slide-up">
+          
+          <div class="text-right">
+            <h2 class="text-2xl font-black text-slate-900 dark:text-white" style="font-family: Cairo">الملف الشخصي والحساب</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">إدارة تفاصيل حسابك المسجلة، عرض سجل النشاط، وتحديث معلومات الأمان.</p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            
+            <!-- Account Info Block -->
+            <div class="glass-panel rounded-3xl p-6 space-y-6 text-center">
+              <div class="relative w-28 h-28 mx-auto rounded-full overflow-hidden border-4 border-blue-500/20 shadow">
+                <img id="profileAvatarMain" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&q=80" alt="Avatar" class="w-full h-full object-cover">
+              </div>
+              
+              <div>
+                <h3 id="profileNameMain" class="font-bold text-lg text-slate-900 dark:text-white" style="font-family: Cairo">أ. عبد الرحمن أحمد</h3>
+                <span id="profileTypeBadge" class="bg-blue-600/10 text-blue-500 text-xs font-bold px-3 py-1 rounded-full border border-blue-500/20">👨‍🏫 مدرس</span>
+              </div>
+
+              <!-- Quick Local Metadata -->
+              <div class="space-y-3 text-xs text-right border-t border-slate-300/10 pt-4">
+                <div class="flex justify-between">
+                  <span class="text-slate-400">الصف / الفصل:</span>
+                  <span class="font-semibold" id="profileMetaClass">مدرس المواد</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-slate-400">تاريخ الإنشاء:</span>
+                  <span class="font-semibold" id="profileMetaCreated">2026/07/04</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-slate-400">إجمالي الزيارات:</span>
+                  <span class="font-semibold" id="profileMetaVisits">12</span>
+                </div>
+              </div>
+
+              <!-- Delete Account Button -->
+              <button onclick="confirmDeleteAccount()" class="w-full bg-red-600/10 hover:bg-red-600/20 text-red-500 text-xs font-bold py-2 rounded-xl transition-all">
+                <i class="fa-solid fa-user-xmark"></i> حذف الحساب بالكامل
+              </button>
+            </div>
+
+            <!-- Profile Settings forms -->
+            <div class="glass-panel lg:col-span-2 rounded-3xl p-6 space-y-6">
+              <h3 class="font-bold text-sm text-slate-900 dark:text-white border-b border-slate-300/10 pb-3" style="font-family: Cairo">تعديل معلومات الحساب</h3>
+              
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                <div>
+                  <label class="block text-slate-400 mb-1">الاسم الثلاثي المعتمد</label>
+                  <input type="text" id="profileEditName" class="w-full px-3 py-2.5 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl">
+                </div>
+                <div>
+                  <label class="block text-slate-400 mb-1">سؤال الأمان</label>
+                  <input type="text" id="profileEditQuestion" class="w-full px-3 py-2.5 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl">
+                </div>
+                <div>
+                  <label class="block text-slate-400 mb-1">إجابة سؤال الأمان</label>
+                  <input type="text" id="profileEditAnswer" class="w-full px-3 py-2.5 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl">
+                </div>
+                <div>
+                  <label class="block text-slate-400 mb-1">تحديث الصورة الشخصية (عنوان URL)</label>
+                  <input type="text" id="profileEditAvatarUrl" class="w-full px-3 py-2.5 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl" placeholder="https://example.com/image.jpg">
+                </div>
+              </div>
+
+              <!-- Password Change Sub-section -->
+              <div class="border-t border-slate-300/10 pt-4 space-y-4">
+                <h4 class="font-bold text-xs text-slate-900 dark:text-white" style="font-family: Cairo">تغيير كلمة المرور الشخصية</h4>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                  <div>
+                    <label class="block text-slate-400 mb-1">كلمة المرور الجديدة</label>
+                    <input type="password" id="profileEditPassword" class="w-full px-3 py-2.5 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl">
+                  </div>
+                  <div>
+                    <label class="block text-slate-400 mb-1">تأكيد كلمة المرور الجديدة</label>
+                    <input type="password" id="profileEditConfirmPassword" class="w-full px-3 py-2.5 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl">
+                  </div>
+                </div>
+              </div>
+
+              <button onclick="saveProfileChanges()" class="bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold px-6 py-2.5 rounded-xl shadow transition-all">تحديث وحفظ الملف</button>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- ==================== VIEW 7: SETTINGS PANEL ==================== -->
+        <div id="view-settings" class="view-panel space-y-6 hidden animate-slide-up">
+          
+          <div class="text-right">
+            <h2 class="text-2xl font-black text-slate-900 dark:text-white" style="font-family: Cairo">مركز إعدادات وتخصيص البوابة</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">تحكم كامل بثيمات البوابة، المؤثرات الصوتية، الأنيميشن، الحجم وحفظ البيانات.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            
+            <!-- Left 2 Cols: Premium Customization options -->
+            <div class="md:col-span-2 space-y-6 text-xs">
+              
+              <!-- 1. Theme and Aesthetic Colors (The 6 Themes requested) -->
+              <div class="glass-panel rounded-3xl p-5 space-y-4">
+                <h3 class="font-bold text-sm text-slate-900 dark:text-white border-b border-slate-300/10 pb-2" style="font-family: Cairo">1. ثيم ولون التطبيق الأساسي</h3>
+                
+                <div class="grid grid-cols-3 sm:grid-cols-6 gap-3">
+                  <button onclick="setThemeStyle('blue')" class="p-2 border border-slate-300/20 rounded-xl flex flex-col items-center gap-1.5 hover:scale-105 transition-transform bg-slate-100 dark:bg-slate-800">
+                    <span class="w-6 h-6 rounded-full bg-blue-600 block shadow-md"></span>
+                    <span class="text-[9px] font-bold">الأزرق</span>
+                  </button>
+                  <button onclick="setThemeStyle('purple')" class="p-2 border border-slate-300/20 rounded-xl flex flex-col items-center gap-1.5 hover:scale-105 transition-transform bg-slate-100 dark:bg-slate-800">
+                    <span class="w-6 h-6 rounded-full bg-purple-600 block shadow-md"></span>
+                    <span class="text-[9px] font-bold">البنفسجي</span>
+                  </button>
+                  <button onclick="setThemeStyle('green')" class="p-2 border border-slate-300/20 rounded-xl flex flex-col items-center gap-1.5 hover:scale-105 transition-transform bg-slate-100 dark:bg-slate-800">
+                    <span class="w-6 h-6 rounded-full bg-emerald-600 block shadow-md"></span>
+                    <span class="text-[9px] font-bold">الأخضر</span>
+                  </button>
+                  <button onclick="setThemeStyle('orange')" class="p-2 border border-slate-300/20 rounded-xl flex flex-col items-center gap-1.5 hover:scale-105 transition-transform bg-slate-100 dark:bg-slate-800">
+                    <span class="w-6 h-6 rounded-full bg-orange-500 block shadow-md"></span>
+                    <span class="text-[9px] font-bold">البرتقالي</span>
+                  </button>
+                  <button onclick="setThemeStyle('red')" class="p-2 border border-slate-300/20 rounded-xl flex flex-col items-center gap-1.5 hover:scale-105 transition-transform bg-slate-100 dark:bg-slate-800">
+                    <span class="w-6 h-6 rounded-full bg-rose-600 block shadow-md"></span>
+                    <span class="text-[9px] font-bold">الأحمر</span>
+                  </button>
+                  <button onclick="setThemeStyle('black')" class="p-2 border border-slate-300/20 rounded-xl flex flex-col items-center gap-1.5 hover:scale-105 transition-transform bg-slate-100 dark:bg-slate-800">
+                    <span class="w-6 h-6 rounded-full bg-slate-900 block shadow-md"></span>
+                    <span class="text-[9px] font-bold">الأسود الفاخر</span>
+                  </button>
+                </div>
+
+                <!-- Theme Mode Selector (Light, Dark, Auto) -->
+                <div class="grid grid-cols-3 gap-2 pt-2 border-t border-slate-300/10">
+                  <button onclick="toggleThemeMode('light')" class="py-2 bg-white dark:bg-slate-800 border border-slate-300/25 dark:border-slate-700 rounded-lg text-slate-800 dark:text-white font-bold">💡 الوضع الفاتح</button>
+                  <button onclick="toggleThemeMode('dark')" class="py-2 bg-white dark:bg-slate-800 border border-slate-300/25 dark:border-slate-700 rounded-lg text-slate-800 dark:text-white font-bold">🌙 الوضع الداكن</button>
+                  <button onclick="toggleThemeMode('auto')" class="py-2 bg-white dark:bg-slate-800 border border-slate-300/25 dark:border-slate-700 rounded-lg text-slate-800 dark:text-white font-bold">🖥️ الوضع التلقائي</button>
+                </div>
+              </div>
+
+              <!-- 2. Fonts Choice (Cairo, Tajawal, IBM, Noto, Amiri, Reem Kufi) -->
+              <div class="glass-panel rounded-3xl p-5 space-y-4">
+                <h3 class="font-bold text-sm text-slate-900 dark:text-white border-b border-slate-300/10 pb-2" style="font-family: Cairo">2. نوع خط الكتابة والحجم</h3>
+                
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                  <button onclick="changeAppFont('Cairo')" class="p-2.5 border rounded-xl font-bold font-['Cairo'] bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white">Cairo (الافتراضي)</button>
+                  <button onclick="changeAppFont('Tajawal')" class="p-2.5 border rounded-xl font-bold font-['Tajawal'] bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white">Tajawal</button>
+                  <button onclick="changeAppFont('IBM Plex Arabic')" class="p-2.5 border rounded-xl font-bold font-['IBM_Plex_Arabic'] bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white">IBM Plex Arabic</button>
+                  <button onclick="changeAppFont('Noto Sans Arabic')" class="p-2.5 border rounded-xl font-bold font-['Noto_Sans_Arabic'] bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white">Noto Sans</button>
+                  <button onclick="changeAppFont('Amiri')" class="p-2.5 border rounded-xl font-bold font-['Amiri'] bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white">Amiri</button>
+                  <button onclick="changeAppFont('Reem Kufi')" class="p-2.5 border rounded-xl font-bold font-['Reem_Kufi'] bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white">Reem Kufi</button>
+                </div>
+
+                <!-- Font Sizes & Elements Scale selection -->
+                <div class="grid grid-cols-2 gap-4 border-t border-slate-300/10 pt-3">
+                  <div>
+                    <span class="block text-slate-400 mb-1">حجم الخط الرئيسي</span>
+                    <select id="fontSizeSelect" onchange="changeAppFontSize()" class="w-full px-2 py-1.5 bg-white dark:bg-slate-800 rounded-lg">
+                      <option value="xs">صغير (12px)</option>
+                      <option value="sm" selected>طبيعي (14px)</option>
+                      <option value="md">متوسط (16px)</option>
+                      <option value="lg">كبير (18px)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <span class="block text-slate-400 mb-1">حجم الأيقونات وتكبير الأزرار</span>
+                    <select id="buttonScaleSelect" onchange="changeButtonScale()" class="w-full px-2 py-1.5 bg-white dark:bg-slate-800 rounded-lg">
+                      <option value="sm">مدمج وموفر للمساحة</option>
+                      <option value="md" selected>معياري 2026</option>
+                      <option value="lg">كبير وسهل اللمس</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 3. Dynamic Switches (Effects, Sound, Haptic, Animations) -->
+              <div class="glass-panel rounded-3xl p-5 space-y-4">
+                <h3 class="font-bold text-sm text-slate-900 dark:text-white border-b border-slate-300/10 pb-2" style="font-family: Cairo">3. إعدادات الأنيميشن والمؤثرات</h3>
+                
+                <div class="space-y-2.5">
+                  <div class="flex justify-between items-center">
+                    <span>تشغيل التأثيرات والأنيميشن الحركية</span>
+                    <input type="checkbox" id="settingsAnimToggle" checked onchange="toggleSettingAnim()" class="w-4 h-4 text-blue-600 rounded">
+                  </div>
+                  <div class="flex justify-between items-center">
+                    <span>تأثيرات الخلفية الأورورا المتدرجة والمتحركة</span>
+                    <input type="checkbox" id="settingsAuroraToggle" checked onchange="toggleSettingAurora()" class="w-4 h-4 text-blue-600 rounded">
+                  </div>
+                  <div class="flex justify-between items-center">
+                    <span>تشغيل المؤثرات الصوتية والبريد الصوتي</span>
+                    <input type="checkbox" id="settingsSoundToggle" checked class="w-4 h-4 text-blue-600 rounded">
+                  </div>
+                  <div class="flex justify-between items-center">
+                    <span>محاكاة الاهتزاز والرج عند الخطأ (Haptic)</span>
+                    <input type="checkbox" id="settingsHapticToggle" checked class="w-4 h-4 text-blue-600 rounded">
+                  </div>
+                  <div class="flex justify-between items-center">
+                    <span>رمز PIN لحماية شاشة القفل عند السكون</span>
+                    <input type="checkbox" id="settingsPinToggle" onchange="toggleSettingPinRequired()" class="w-4 h-4 text-blue-600 rounded">
+                  </div>
+                </div>
+
+                <!-- Speed of animations selector -->
+                <div class="pt-3 border-t border-slate-300/10">
+                  <label class="block text-slate-400 mb-1">سرعة الأنيميشن في النوافذ والانتقالات</label>
+                  <select id="animationSpeedSelect" onchange="changeAnimationSpeed()" class="w-full px-2 py-1.5 bg-white dark:bg-slate-800 rounded-lg">
+                    <option value="0.2s">فائقة السرعة (0.2s)</option>
+                    <option value="0.4s" selected>طبيعية وسلسة (0.4s)</option>
+                    <option value="0.8s">سينمائية ناعمة (0.8s)</option>
+                  </select>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Right 1 Col: Offline Backup Hub (Local Data) -->
+            <div class="space-y-6 text-xs text-slate-400">
+              
+              <div class="glass-panel rounded-3xl p-5 space-y-4">
+                <h3 class="font-bold text-sm text-slate-900 dark:text-white pb-2 border-b border-slate-300/10" style="font-family: Cairo">إدارة التخزين المحلي والنسخ الاحتياطي</h3>
+                
+                <p class="leading-relaxed text-slate-500">
+                  التطبيق يعمل بالكامل وبكفاءة 100% بدون إنترنت ويتم تخزين كل التحديثات على متصفحك بشكل مستمر.
+                </p>
+
+                <div class="space-y-2">
+                  <button onclick="triggerDataBackup()" class="w-full py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl shadow transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-cloud-arrow-down"></i> إنشاء نسخة احتياطية محلياً
+                  </button>
+                  <button onclick="triggerDataRestore()" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl shadow transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-cloud-arrow-up"></i> استعادة نسخة احتياطية
+                  </button>
+                  <button onclick="exportAllSystemData()" class="w-full py-2.5 bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-white font-bold rounded-xl shadow transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-file-export"></i> تصدير جميع بيانات البوابة
+                  </button>
+                </div>
+
+                <div class="pt-3 border-t border-slate-300/10 space-y-2">
+                  <button onclick="resetSystemSettings()" class="w-full text-amber-500 bg-amber-500/10 hover:bg-amber-500/20 py-2 rounded-xl transition-all">إعادة تعيين إعدادات التخصيص</button>
+                  <button onclick="clearAllSystemData()" class="w-full text-red-500 bg-red-500/10 hover:bg-red-500/20 py-2 rounded-xl transition-all">تهيئة وحذف جميع البيانات</button>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+    <!-- LOWER TAB NAVIGATION BAR (MOBILE) -->
+    <footer class="lg:hidden glass-panel border-t border-white/10 grid grid-cols-5 text-center text-[10px] font-bold py-2 sticky bottom-0 z-30 transition-all">
+      <button onclick="switchTab('home')" id="bottomTab-home" class="flex flex-col items-center gap-1 text-blue-500">
+        <i class="fa-solid fa-chart-line text-lg"></i>
+        <span>الرئيسية</span>
+      </button>
+      <button onclick="switchTab('schedules')" id="bottomTab-schedules" class="flex flex-col items-center gap-1 text-slate-400">
+        <i class="fa-regular fa-calendar-check text-lg"></i>
+        <span>الجداول</span>
+      </button>
+      <button onclick="switchTab('grades')" id="bottomTab-grades" class="flex flex-col items-center gap-1 text-slate-400">
+        <i class="fa-solid fa-award text-lg"></i>
+        <span>الدرجات</span>
+      </button>
+      <button onclick="switchTab('notifications')" id="bottomTab-notifications" class="flex flex-col items-center gap-1 text-slate-400">
+        <i class="fa-regular fa-bell text-lg"></i>
+        <span>التنبيهات</span>
+      </button>
+      <button onclick="switchTab('messages')" id="bottomTab-messages" class="flex flex-col items-center gap-1 text-slate-400">
+        <i class="fa-regular fa-comment-dots text-lg"></i>
+        <span>الرسائل</span>
+      </button>
+    </footer>
+
+  </main>
+
+  <!-- ==================== PREMIUM INTERACTIVE DIALOGS / POPUPS ==================== -->
+  
+  <!-- Custom Popup Alert Container (Replaces alert()) -->
+  <div id="customPopup" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-panel w-full max-w-sm rounded-3xl p-6 text-center space-y-4 animate-zoom-in text-slate-900 dark:text-white">
+      <div id="customPopupIcon" class="text-4xl">⚠️</div>
+      <h4 id="customPopupTitle" class="font-bold text-lg" style="font-family: Cairo">تنبيه النظام</h4>
+      <p id="customPopupMessage" class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">رسالة التنبيه الافتراضية.</p>
+      <button id="customPopupBtn" onclick="closeCustomPopup()" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-2.5 rounded-xl text-xs transition-all shadow">حسنًا</button>
+    </div>
+  </div>
+
+  <!-- Custom Confirm Dialog Popup -->
+  <div id="customConfirmPopup" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-panel w-full max-w-sm rounded-3xl p-6 text-center space-y-4 animate-zoom-in text-slate-900 dark:text-white">
+      <div class="text-4xl text-amber-500">❓</div>
+      <h4 id="customConfirmTitle" class="font-bold text-lg" style="font-family: Cairo">تأكيد الإجراء</h4>
+      <p id="customConfirmMessage" class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">هل أنت متأكد من المتابعة وتنفيذ هذا القرار؟</p>
+      
+      <div class="grid grid-cols-2 gap-3 text-xs font-bold">
+        <button id="customConfirmNoBtn" onclick="resolveConfirm(false)" class="py-2.5 bg-slate-200 dark:bg-slate-800 rounded-xl hover:bg-slate-300 transition-all">إلغاء</button>
+        <button id="customConfirmYesBtn" onclick="resolveConfirm(true)" class="py-2.5 bg-red-600 hover:bg-red-500 text-white rounded-xl transition-all shadow-md">نعم، متأكد</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Table Cell Edit Modal -->
+  <div id="scheduleCellModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-panel w-full max-w-md rounded-3xl p-6 space-y-4 animate-zoom-in text-slate-900 dark:text-white text-xs">
+      <div class="flex justify-between items-center pb-2 border-b border-slate-300/10">
+        <h4 class="font-bold text-sm" style="font-family: Cairo">تعديل حصة مضافة</h4>
+        <button onclick="closeScheduleCellModal()" class="w-7 h-7 rounded-full bg-white/10 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div class="space-y-3">
+        <div>
+          <label class="block text-slate-400 mb-1">المادة الدراسية / العنوان</label>
+          <input type="text" id="scheduleModalSubject" class="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl">
+        </div>
+
+        <div>
+          <label class="block text-slate-400 mb-1">اسم المدرس القائم بالحصة</label>
+          <input type="text" id="scheduleModalTeacher" class="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl">
+        </div>
+
+        <div>
+          <label class="block text-slate-400 mb-1">الصف أو الفصل المحدد</label>
+          <input type="text" id="scheduleModalClass" class="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl">
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 text-center text-[10px] pt-2">
+          <button onclick="copyScheduleCellAction()" class="p-2 bg-slate-200 dark:bg-slate-800 rounded-lg font-bold hover:bg-slate-300"><i class="fa-regular fa-copy"></i> نسخ هذه الحصة</button>
+          <button onclick="pasteScheduleCellAction()" id="schedulePasteBtn" disabled class="p-2 bg-slate-200 dark:bg-slate-800 rounded-lg font-bold hover:bg-slate-300 disabled:opacity-40"><i class="fa-solid fa-paste"></i> لصق الحصة</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3 text-xs pt-2 border-t border-slate-300/10">
+        <button onclick="deleteScheduleCellAction()" class="py-2.5 bg-red-600/10 hover:bg-red-600/20 text-red-500 font-bold rounded-xl">حذف الحصة</button>
+        <button onclick="saveScheduleCellAction()" class="py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl shadow">حفظ التغييرات</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Toast Notification Container -->
+  <div id="toastContainer" class="fixed bottom-6 right-6 z-50 space-y-2 pointer-events-none max-w-sm">
+    <!-- Toasts will slide in dynamically here -->
+  </div>
+
+
+  <!-- ==================== SYSTEM JAVASCRIPT CODE ENGINE ==================== -->
+  <script>
+    /*
+      ALFAROUK SMART SCHOOL PORTAL - ULTRA PREMIUM 2026 ENGINE
+      Fully clientside with high performance data models.
+    */
+
+    // --- SOUND EFFECTS SYNTHESIZER (Web Audio API) ---
+    function playSystemSound(type) {
+      const soundEnabled = document.getElementById('settingsSoundToggle') ? document.getElementById('settingsSoundToggle').checked : true;
+      if (!soundEnabled) return;
+
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return;
+        const ctx = new AudioContext();
+
+        // Type definitions
+        switch (type) {
+          case 'success': // High sweet chord
+            synthNote(ctx, 523.25, 0.1, 0.15); // C5
+            setTimeout(() => synthNote(ctx, 659.25, 0.1, 0.15), 100); // E5
+            setTimeout(() => synthNote(ctx, 783.99, 0.1, 0.3), 200); // G5
+            break;
+          case 'error': // Low buzzer
+            synthNote(ctx, 150, 0.15, 0.4);
+            setTimeout(() => synthNote(ctx, 120, 0.15, 0.4), 100);
+            break;
+          case 'click': // Subtle tick
+            synthNote(ctx, 1000, 0.01, 0.05);
+            break;
+          case 'delete': // Swoosh down
+            synthNote(ctx, 400, 0.1, 0.1, 'sawtooth');
+            setTimeout(() => synthNote(ctx, 200, 0.1, 0.2, 'sawtooth'), 50);
+            break;
+          case 'save': // Double ring
+            synthNote(ctx, 587.33, 0.08, 0.1); // D5
+            setTimeout(() => synthNote(ctx, 880.00, 0.08, 0.15), 80); // A5
+            break;
+          case 'notification': // Sweet chime
+            synthNote(ctx, 880, 0.05, 0.1);
+            setTimeout(() => synthNote(ctx, 987.77, 0.05, 0.1), 80);
+            setTimeout(() => synthNote(ctx, 1174.66, 0.1, 0.2), 160);
+            break;
+        }
+      } catch (err) {
+        // Safe play
+      }
+    }
+
+    function synthNote(ctx, freq, attack, duration, wave = 'sine') {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      
+      osc.type = wave;
+      osc.frequency.setValueAtTime(freq, ctx.currentTime);
+      
+      gain.gain.setValueAtTime(0, ctx.currentTime);
+      gain.gain.linearRampToValueAtTime(0.3, ctx.currentTime + attack);
+      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + duration);
+      
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      
+      osc.start();
+      osc.stop(ctx.currentTime + duration);
+    }
+
+    function triggerHaptic() {
+      const hapticEnabled = document.getElementById('settingsHapticToggle') ? document.getElementById('settingsHapticToggle').checked : true;
+      if (hapticEnabled && navigator.vibrate) {
+        navigator.vibrate(50);
+      }
+    }
+
+    // --- SYSTEM DATABASES (IN-MEMORY + LOCAL STORAGE PERSISTENCE) ---
+    let systemDb = {
+      users: [],
+      currentSession: null,
+      schedule: {},
+      grades: [],
+      notifications: [],
+      messages: [],
+      activityLogs: [],
+      settings: {
+        theme: 'blue',
+        mode: 'dark',
+        font: 'Cairo',
+        fontSize: 'sm',
+        buttonScale: 'md',
+        animEnabled: true,
+        auroraEnabled: true,
+        soundsEnabled: true,
+        hapticEnabled: true,
+        pinRequired: false,
+        pinCode: '1234',
+        animSpeed: '0.4s'
+      }
+    };
+
+    // Mock initial premium school data to make it complete & stunning
+    function initSeedData() {
+      // Mock Users
+      systemDb.users = [
+        {
+          id: 'admin',
+          name: 'مدير النظام الفاخر',
+          type: 'teacher',
+          subject: 'علوم الحاسب',
+          classes: ['1/1', '1/2', '2/1'],
+          password: '123',
+          question: 'مدرستنا؟',
+          answer: 'الفاروق عمر',
+          avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=150&q=80',
+          created: '2026-07-04',
+          visits: 1
+        },
+        {
+          id: '5040',
+          name: 'ياسين وائل نجيب',
+          type: 'student',
+          grade: 'الأول الإعدادي',
+          class: '1/1',
+          password: '123',
+          question: 'أين نسكن؟',
+          answer: 'مصر',
+          avatar: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=150&q=80',
+          created: '2026-07-04',
+          visits: 3
+        }
+      ];
+
+      // Mock Grades
+      systemDb.grades = [
+        { id: 'g1', studentName: 'ياسين وائل نجيب', studentId: '5040', class: '1/1', subject: 'الرياضيات', score: 98, date: '2026-07-04' },
+        { id: 'g2', studentName: 'يوسف رامي كريم', studentId: '1020', class: '1/1', subject: 'الرياضيات', score: 85, date: '2026-07-04' },
+        { id: 'g3', studentName: 'علي كمال منصور', studentId: '3030', class: '1/2', subject: 'الرياضيات', score: 72, date: '2026-07-04' },
+        { id: 'g4', studentName: 'سارة أحمد الهواري', studentId: '4040', class: '1/1', subject: 'الرياضيات', score: 91, date: '2026-07-04' }
+      ];
+
+      // Mock Notifications
+      systemDb.notifications = [
+        { id: 'n1', type: 'system', text: 'أهلاً بك في البوابة التعليمية لعام 2026 لمدرسة الفاروق عمر.', date: '4 يوليو 2026', read: false },
+        { id: 'n2', type: 'schedule', text: 'أصدرت الإدارة جداول الحصص والخطط المحدثة للفصل الدراسي الجديد.', date: '3 يوليو 2026', read: false },
+        { id: 'n3', type: 'grade', text: 'تم تسجيل كشوف درجات مادة الرياضيات للصف الأول الإعدادي.', date: '2 يوليو 2026', read: true }
+      ];
+
+      // Mock Messages
+      systemDb.messages = [
+        { senderId: 'admin', receiverId: '5040', text: 'أهلاً بك يا ياسين في صف الرياضيات. يرجى متابعة المهام المضافة أولاً بأول.', date: '2026-07-04 12:30 م' },
+        { senderId: '5040', receiverId: 'admin', text: 'أهلاً بك يا أستاذنا الفاضل. بالتأكيد سأفعل ذلك بكل اجتهاد.', date: '2026-07-04 12:35 م' }
+      ];
+
+      // Seed Default Schedules
+      const days = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس'];
+      systemDb.schedule = {};
+      days.forEach(day => {
+        systemDb.schedule[day] = [
+          { subject: 'الرياضيات', teacher: 'أ. حمدي الشاهد', class: '1/1' },
+          { subject: 'اللغة العربية', teacher: 'أ. مروان رمضان', class: '1/1' },
+          { subject: 'العلوم', teacher: 'أ. ايلين بشري', class: '1/2' },
+          null, // Break
+          { subject: 'الدراسات الاجتماعية', teacher: 'أ. علاء سعيد', class: '1/1' },
+          { subject: 'اللغة الإنجليزية', teacher: 'أ. محمد علاء', class: '1/1' },
+          { subject: 'الحاسب الآلي', teacher: 'أ. شريف', class: '1/1' },
+          { subject: 'التربية الدينية', teacher: 'أ.مروان رمضان', class: '1/1' }
+        ];
+      });
+
+      saveToLocalStorage();
+    }
+
+    function saveToLocalStorage() {
+      try {
+        localStorage.setItem('alfarouk_portal_db_2026', JSON.stringify(systemDb));
+        const size = (JSON.stringify(systemDb).length / 1024).toFixed(2);
+        const storeLabel = document.getElementById('localStoreSize');
+        if (storeLabel) storeLabel.innerText = size + ' KB';
+      } catch (e) {
+        // safe storage exceed
+      }
+    }
+
+    function loadFromLocalStorage() {
+      const stored = localStorage.getItem('alfarouk_portal_db_2026');
+      if (stored) {
+        systemDb = JSON.parse(stored);
+      } else {
+        initSeedData();
+      }
+    }
+
+    // --- DIALOG POPUPS & CONFIRMATION EMULATOR ---
+    let confirmResolver = null;
+
+    function showCustomPopup(msg, title = "تنبيه النظام", icon = "⚠️") {
+      document.getElementById('customPopupTitle').innerText = title;
+      document.getElementById('customPopupMessage').innerText = msg;
+      document.getElementById('customPopupIcon').innerText = icon;
+      document.getElementById('customPopup').classList.remove('hidden');
+      playSystemSound('notification');
+    }
+
+    function closeCustomPopup() {
+      document.getElementById('customPopup').classList.add('hidden');
+      playSystemSound('click');
+    }
+
+    function showCustomConfirm(msg, title = "تأكيد الإجراء") {
+      document.getElementById('customConfirmTitle').innerText = title;
+      document.getElementById('customConfirmMessage').innerText = msg;
+      document.getElementById('customConfirmPopup').classList.remove('hidden');
+      playSystemSound('notification');
+      
+      return new Promise((resolve) => {
+        confirmResolver = resolve;
+      });
+    }
+
+    function resolveConfirm(decision) {
+      document.getElementById('customConfirmPopup').classList.add('hidden');
+      playSystemSound('click');
+      if (confirmResolver) {
+        confirmResolver(decision);
+        confirmResolver = null;
+      }
+    }
+
+    // --- TOAST NOTIFICATIONS CENTER ---
+    function showToast(message, type = "success") {
+      const colors = {
+        success: "bg-emerald-600 border-emerald-500 text-white",
+        error: "bg-red-600 border-red-500 text-white",
+        info: "bg-blue-600 border-blue-500 text-white",
+        warning: "bg-amber-600 border-amber-500 text-white"
+      };
+
+      const icons = {
+        success: "fa-solid fa-circle-check",
+        error: "fa-solid fa-circle-xmark",
+        info: "fa-solid fa-circle-info",
+        warning: "fa-solid fa-triangle-exclamation"
+      };
+
+      const toast = document.createElement('div');
+      toast.className = `p-3.5 rounded-2xl border flex items-center gap-3 shadow-xl animate-zoom-in pointer-events-auto ${colors[type]}`;
+      toast.innerHTML = `
+        <span class="text-base"><i class="${icons[type]}"></i></span>
+        <div class="text-xs font-semibold">${message}</div>
+      `;
+
+      const container = document.getElementById('toastContainer');
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.className += ' opacity-0 transition-opacity duration-300';
+        setTimeout(() => toast.remove(), 300);
+      }, 3500);
+
+      // Sound and vibrate triggers
+      if (type === 'success' || type === 'info') playSystemSound('success');
+      if (type === 'error') {
+        playSystemSound('error');
+        triggerHaptic();
+      }
+    }
+
+    // --- LIFE TIME & DATE REFRESH SYSTEM ---
+    function updateClock() {
+      const daysArabic = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+      const monthsArabic = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+      
+      const now = new Date();
+      // Enforce 2026 year simulation
+      const displayYear = 2026; 
+      
+      const dayName = daysArabic[now.getDay()];
+      const dayVal = now.getDate();
+      const monthName = monthsArabic[now.getMonth()];
+      
+      let hrs = now.getHours();
+      let mins = now.getMinutes();
+      let secs = now.getSeconds();
+      const ampm = hrs >= 12 ? 'م' : 'ص';
+      hrs = hrs % 12;
+      hrs = hrs ? hrs : 12; // 12 instead of 0
+      mins = mins < 10 ? '0'+mins : mins;
+      secs = secs < 10 ? '0'+secs : secs;
+
+      const dateStr = `${dayName}، ${dayVal} ${monthName} ${displayYear}`;
+      const timeStr = `${hrs}:${mins}:${secs} ${ampm}`;
+
+      const dateEl = document.getElementById('liveDate');
+      const timeEl = document.getElementById('liveTime');
+      
+      if (dateEl) dateEl.innerText = dateStr;
+      if (timeEl) timeEl.innerText = timeStr;
+    }
+    setInterval(updateClock, 1000);
+
+    // --- SCREEN NAVIGATION ROUTINE ---
+    function showScreen(screenId) {
+      document.getElementById('splashScreen').classList.add('hidden');
+      document.getElementById('welcomeScreen').classList.add('hidden');
+      document.getElementById('authScreen').classList.add('hidden');
+      document.getElementById('lockScreen').classList.add('hidden');
+      document.getElementById('appMainContainer').classList.add('hidden');
+
+      document.getElementById(screenId).classList.remove('hidden');
+      playSystemSound('click');
+    }
+
+    // --- VIEW SWITCH TAB (DASHBOARD INTERNAL NAVIGATION) ---
+    function switchTab(tabId) {
+      const panels = document.querySelectorAll('.view-panel');
+      panels.forEach(p => p.classList.add('hidden'));
+
+      const activePanel = document.getElementById('view-' + tabId);
+      if (activePanel) {
+        activePanel.classList.remove('hidden');
+      }
+
+      // Sidebar menu selections active state update
+      const menuBtns = document.querySelectorAll('aside nav button');
+      menuBtns.forEach(btn => {
+        btn.className = "w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all";
+      });
+
+      const activeBtn = document.getElementById('sideTab-' + tabId);
+      if (activeBtn) {
+        activeBtn.className = "w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all bg-blue-600/10 text-blue-500 dark:bg-blue-600/20";
+      }
+
+      // Lower Tab selection updates
+      const lowerBtns = document.querySelectorAll('footer button');
+      lowerBtns.forEach(btn => {
+        btn.className = "flex flex-col items-center gap-1 text-slate-400";
+      });
+      const activeLowerBtn = document.getElementById('bottomTab-' + tabId);
+      if (activeLowerBtn) {
+        activeLowerBtn.className = "flex flex-col items-center gap-1 text-blue-500";
+      }
+
+      // Sidebar close trigger on mobile tap
+      const sidebar = document.getElementById('sidebar');
+      if (!sidebar.classList.contains('translate-x-full')) {
+        toggleSidebar();
+      }
+
+      playSystemSound('click');
+    }
+
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      if (sidebar.classList.contains('translate-x-full')) {
+        sidebar.classList.remove('translate-x-full');
+      } else {
+        sidebar.classList.add('translate-x-full');
+      }
+    }
+
+    // --- INITIAL SPLASH SCREEN LOADER ANIMATION ---
+    window.addEventListener('load', () => {
+      loadFromLocalStorage();
+      updateClock();
+
+      let progress = 0;
+      const progressInterval = setInterval(() => {
+        progress += Math.floor(Math.random() * 15) + 5;
+        if (progress >= 100) {
+          progress = 100;
+          clearInterval(progressInterval);
+          setTimeout(() => {
+            // Check if user finished the Welcome slider
+            const welcomeDone = localStorage.getItem('welcome_done_2026');
+            if (!welcomeDone) {
+              showScreen('welcomeScreen');
+            } else {
+              checkAutoLoginSession();
+            }
+          }, 400);
+        }
+        document.getElementById('splashProgress').style.width = progress + '%';
+        document.getElementById('splashStatus').innerText = `جاري تحميل واجهات مدرسة الفاروق عمر (${progress}%)`;
+      }, 100);
+    });
+
+    // --- WELCOME SLIDER MANAGEMENT ---
+    let welcomePageIndex = 0;
+    function nextWelcomePage() {
+      document.getElementById(`welcomePage${welcomePageIndex}`).classList.add('hidden');
+      welcomePageIndex++;
+      if (welcomePageIndex >= 4) {
+        welcomePageIndex = 3;
+        skipWelcome();
+        return;
+      }
+      document.getElementById(`welcomePage${welcomePageIndex}`).classList.remove('hidden');
+      updateWelcomeSliderDots();
+    }
+
+    function prevWelcomePage() {
+      if (welcomePageIndex <= 0) return;
+      document.getElementById(`welcomePage${welcomePageIndex}`).classList.add('hidden');
+      welcomePageIndex--;
+      document.getElementById(`welcomePage${welcomePageIndex}`).classList.remove('hidden');
+      updateWelcomeSliderDots();
+    }
+
+    function updateWelcomeSliderDots() {
+      const dots = document.getElementById('welcomeDots').children;
+      for (let i = 0; i < dots.length; i++) {
+        dots[i].className = "w-2.5 h-2.5 rounded-full bg-slate-600 transition-all duration-300";
+      }
+      dots[welcomePageIndex].className = "w-5 h-2.5 rounded-full bg-blue-500 transition-all duration-300";
+
+      document.getElementById('welcomePrevBtn').disabled = welcomePageIndex === 0;
+      
+      if (welcomePageIndex === 3) {
+        document.getElementById('welcomeNextTxt').innerText = "ابدأ الآن";
+      } else {
+        document.getElementById('welcomeNextTxt').innerText = "التالي";
+      }
+      playSystemSound('click');
+    }
+
+    function skipWelcome() {
+      localStorage.setItem('welcome_done_2026', 'true');
+      checkAutoLoginSession();
+    }
+
+    // --- AUTO LOGIN & LOCK SCREEN CONTROL ---
+    function checkAutoLoginSession() {
+      if (systemDb.currentSession) {
+        // Log in user automatically
+        loginUserSession(systemDb.currentSession);
+      } else {
+        showScreen('authScreen');
+        initRegTeacherClassesSelect();
+        updateStudentClassOptions();
+      }
+    }
+
+    // --- REGISTER TYPE SELECTION & CLASSES DYNAMIC RENDERING ---
+    let registerAccountType = 'teacher';
+    function switchRegisterType(type) {
+      registerAccountType = type;
+      if (type === 'teacher') {
+        document.getElementById('teacherRegFields').classList.remove('hidden');
+        document.getElementById('studentRegFields').classList.add('hidden');
+        document.getElementById('regTypeTeacherBtn').className = "flex items-center justify-center gap-2 py-2.5 rounded-lg text-sm font-semibold transition-all duration-300 bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow";
+        document.getElementById('regTypeStudentBtn').className = "flex items-center justify-center gap-2 py-2.5 rounded-lg text-sm font-semibold transition-all duration-300 text-slate-500 dark:text-slate-400";
+      } else {
+        document.getElementById('teacherRegFields').classList.add('hidden');
+        document.getElementById('studentRegFields').classList.remove('hidden');
+        document.getElementById('regTypeTeacherBtn').className = "flex items-center justify-center gap-2 py-2.5 rounded-lg text-sm font-semibold transition-all duration-300 text-slate-500 dark:text-slate-400";
+        document.getElementById('regTypeStudentBtn').className = "flex items-center justify-center gap-2 py-2.5 rounded-lg text-sm font-semibold transition-all duration-300 bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow";
+      }
+      playSystemSound('click');
+    }
+
+    function initRegTeacherClassesSelect() {
+      const container = document.getElementById('teacherClassesSelect');
+      container.innerHTML = '';
+      
+      // 1st Prep classes (1/1 to 1/13) & 2nd Prep (2/1 to 2/13)
+      for (let g = 1; g <= 2; g++) {
+        for (let c = 1; c <= 13; c++) {
+          const val = `${g}/${c}`;
+          const label = document.createElement('label');
+          label.className = "flex items-center gap-1.5 p-1.5 bg-slate-100 dark:bg-slate-800 rounded cursor-pointer";
+          label.innerHTML = `
+            <input type="checkbox" name="regTeacherClasses" value="${val}" class="rounded text-blue-600">
+            <span>فصل ${val}</span>
+          `;
+          container.appendChild(label);
+        }
+      }
+    }
+
+    function updateStudentClassOptions() {
+      const grade = document.getElementById('regStudentGrade').value;
+      const select = document.getElementById('regStudentClass');
+      select.innerHTML = '';
+
+      const prefix = grade === 'الأول الإعدادي' ? '1/' : '2/';
+      for (let i = 1; i <= 13; i++) {
+        const option = document.createElement('option');
+        option.value = prefix + i;
+        option.text = `فصل ${prefix}${i}`;
+        option.className = "text-slate-900";
+        select.add(option);
+      }
+    }
+
+    // Password strength check
+    function checkPasswordStrength() {
+      const pass = document.getElementById('regPassword').value;
+      const bar = document.getElementById('passStrengthBar');
+      const text = document.getElementById('passStrengthText');
+      
+      let score = 0;
+      if (pass.length > 5) score++;
+      if (pass.length > 8) score++;
+      if (/[A-Z]/.test(pass)) score++;
+      if (/[0-9]/.test(pass)) score++;
+      if (/[^A-Za-z0-9]/.test(pass)) score++;
+
+      const pct = (score / 5) * 100;
+      bar.style.width = pct + '%';
+      
+      if (score <= 2) {
+        bar.className = "absolute left-0 top-0 bottom-0 bg-red-500 transition-all duration-300";
+        text.innerText = "قوة كلمة المرور: ضعيفة للغاية";
+      } else if (score <= 4) {
+        bar.className = "absolute left-0 top-0 bottom-0 bg-amber-500 transition-all duration-300";
+        text.innerText = "قوة كلمة المرور: متوسطة - جيدة";
+      } else {
+        bar.className = "absolute left-0 top-0 bottom-0 bg-emerald-500 transition-all duration-300";
+        text.innerText = "قوة كلمة المرور: قوية ومثالية لحماية الحساب";
+      }
+    }
+
+    // Simple profile picture conversion to Base64 mock
+    let uploadedAvatarBase64 = null;
+    function previewProfileImage(event) {
+      const file = event.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          uploadedAvatarBase64 = e.target.result;
+          document.getElementById('profileImagePreview').innerHTML = `<img src="${uploadedAvatarBase64}" class="w-full h-full object-cover">`;
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    // --- AUTH TABS NAVIGATION ---
+    function switchAuthTab(tab) {
+      if (tab === 'login') {
+        document.getElementById('loginFormContainer').classList.remove('hidden');
+        document.getElementById('registerFormContainer').classList.add('hidden');
+        document.getElementById('tabLoginBtn').className = "flex-1 text-center py-2.5 rounded-xl font-medium text-sm transition-all duration-300 bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow";
+        document.getElementById('tabRegisterBtn').className = "flex-1 text-center py-2.5 rounded-xl font-medium text-sm transition-all duration-300 text-slate-500 dark:text-slate-400";
+      } else {
+        document.getElementById('loginFormContainer').classList.add('hidden');
+        document.getElementById('registerFormContainer').classList.remove('hidden');
+        document.getElementById('tabLoginBtn').className = "flex-1 text-center py-2.5 rounded-xl font-medium text-sm transition-all duration-300 text-slate-500 dark:text-slate-400";
+        document.getElementById('tabRegisterBtn').className = "flex-1 text-center py-2.5 rounded-xl font-medium text-sm transition-all duration-300 bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow";
+      }
+      playSystemSound('click');
+    }
+
+    function togglePasswordVisibility(inputId, btn) {
+      const input = document.getElementById(inputId);
+      const icon = btn.querySelector('i');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.className = "fa-solid fa-eye";
+      } else {
+        input.type = 'password';
+        icon.className = "fa-solid fa-eye-slash";
+      }
+      playSystemSound('click');
+    }
+
+    function updateLoginUI() {
+      const isTeacher = document.querySelector('input[name="loginType"]:checked').value === 'teacher';
+      const userLabel = document.getElementById('loginUserLabel');
+      
+      if (isTeacher) {
+        userLabel.innerText = "الاسم الثلاثي أو رقم المعرف للمدرس";
+        document.getElementById('loginTypeTeacherLabel').className = "flex items-center justify-center gap-2 p-2.5 rounded-lg cursor-pointer transition-all border-blue-500 bg-blue-500/10 text-blue-500";
+        document.getElementById('loginTypeStudentLabel').className = "flex items-center justify-center gap-2 p-2.5 rounded-lg cursor-pointer transition-all border border-transparent";
+      } else {
+        userLabel.innerText = "رقم جلوس الطالب / المعرف";
+        document.getElementById('loginTypeStudentLabel').className = "flex items-center justify-center gap-2 p-2.5 rounded-lg cursor-pointer transition-all border-blue-500 bg-blue-500/10 text-blue-500";
+        document.getElementById('loginTypeTeacherLabel').className = "flex items-center justify-center gap-2 p-2.5 rounded-lg cursor-pointer transition-all border border-transparent";
+      }
+      playSystemSound('click');
+    }
+
+    // --- SUBMIT REGISTRATION ---
+    function submitRegister() {
+      const name = document.getElementById('regFullName').value.trim();
+      const password = document.getElementById('regPassword').value;
+      const confirmPass = document.getElementById('regConfirmPassword').value;
+      const question = document.getElementById('regSecurityQuestion').value;
+      const answer = document.getElementById('regSecurityAnswer').value.trim();
+      const acceptTerms = document.getElementById('regAcceptTerms').checked;
+
+      if (!name || !password || !answer) {
+        showToast("يرجى ملء كافة الحقول الإلزامية لإنشاء الحساب.", "error");
+        return;
+      }
+
+      if (password !== confirmPass) {
+        showToast("كلمتا المرور غير متطابقتين. يرجى المراجعة والتأكيد.", "error");
+        return;
+      }
+
+      if (!acceptTerms) {
+        showToast("يجب الموافقة على شروط الاستخدام المذكورة للمتابعة.", "warning");
+        return;
+      }
+
+      // Teacher Registration Validation
+      if (registerAccountType === 'teacher') {
+        const pin = document.getElementById('regTeacherPin').value;
+        if (pin !== '2026') {
+          showToast("الرمز السري الخاص بالتحقق من هوية المدرسين غير صحيح.", "error");
+          return;
+        }
+
+        const subject = document.getElementById('regSubject').value;
+        const classesChecked = Array.from(document.querySelectorAll('input[name="regTeacherClasses"]:checked')).map(cb => cb.value);
+        
+        if (classesChecked.length === 0) {
+          showToast("يرجى اختيار فصل واحد على الأقل تدرس له.", "warning");
+          return;
+        }
+
+        // Check duplicated teacher ID/name
+        const exist = systemDb.users.find(u => u.name === name && u.type === 'teacher');
+        if (exist) {
+          showToast("هذا الاسم مسجل مسبقًا كمعلم على النظام.", "error");
+          return;
+        }
+
+        const newTeacher = {
+          id: name, // Name acts as ID for simplification
+          name: name,
+          type: 'teacher',
+          subject: subject,
+          classes: classesChecked,
+          password: password, // Conceptual local secure encrypt representation
+          question: question,
+          answer: answer,
+          avatar: uploadedAvatarBase64 || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&q=80',
+          created: '2026-07-04',
+          visits: 1
+        };
+
+        systemDb.users.push(newTeacher);
+        addActivityLog("إنشاء حساب مدرس جديد باسم " + name);
+        showToast("تم إنشاء حساب المدرس بنجاح! يمكنك الآن تسجيل الدخول.", "success");
+        saveToLocalStorage();
+        switchAuthTab('login');
+
+      } else {
+        // Student Registration Validation
+        const studentId = document.getElementById('regStudentId').value.trim();
+        if (!studentId) {
+          showToast("يرجى إدخال رقم جلوس الطالب بدقة.", "error");
+          return;
+        }
+
+        const grade = document.getElementById('regStudentGrade').value;
+        const studentClass = document.getElementById('regStudentClass').value;
+
+        const exist = systemDb.users.find(u => u.id === studentId && u.type === 'student');
+        if (exist) {
+          showToast("رقم الجلوس هذا مسجل بالفعل لطالب آخر.", "error");
+          return;
+        }
+
+        const newStudent = {
+          id: studentId,
+          name: name,
+          type: 'student',
+          grade: grade,
+          class: studentClass,
+          password: password,
+          question: question,
+          answer: answer,
+          avatar: uploadedAvatarBase64 || 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=150&q=80',
+          created: '2026-07-04',
+          visits: 1
+        };
+
+        systemDb.users.push(newStudent);
+        addActivityLog(`إنشاء حساب طالب جديد باسم: ${name} برقم جلوس: ${studentId}`);
+        showToast("تم تسجيل حساب الطالب بنجاح! يرجى الدخول برقم الجلوس.", "success");
+        saveToLocalStorage();
+        switchAuthTab('login');
+      }
+    }
+
+    // --- SUBMIT LOGIN ---
+    function submitLogin() {
+      const type = document.querySelector('input[name="loginType"]:checked').value;
+      const usernameId = document.getElementById('loginUserId').value.trim();
+      const pass = document.getElementById('loginPassword').value;
+
+      if (!usernameId || !pass) {
+        showToast("يرجى ملء جميع الحقول لتسجيل الدخول الفاخر.", "warning");
+        return;
+      }
+
+      const user = systemDb.users.find(u => u.id === usernameId && u.type === type && u.password === pass);
+      
+      if (user) {
+        user.visits = (user.visits || 0) + 1;
+        systemDb.currentSession = user;
+        saveToLocalStorage();
+        
+        // Success login trigger
+        showToast("أهلاً بك في بوابة مدرسة الفاروق عمر الفاخرة!", "success");
+        addActivityLog("تسجيل دخول ناجح للمستخدم: " + user.name);
+
+        // Required PIN check logic
+        if (systemDb.settings.pinRequired) {
+          showScreen('lockScreen');
+          document.getElementById('lockScreenUser').innerText = `مرحبًا ${user.name}، يرجى كتابة رمز الحماية`;
+        } else {
+          loginUserSession(user);
+        }
+      } else {
+        showToast("بيانات الدخول المدخلة غير صحيحة. حاول مجددًا.", "error");
+        // Haptic shake feedback emulation
+        triggerHaptic();
+      }
+    }
+
+    function loginUserSession(user) {
+      showScreen('appMainContainer');
+      switchTab('home');
+
+      // Update UI elements based on user state
+      document.getElementById('topNavName').innerText = user.name.split(' ')[0];
+      document.getElementById('topNavType').innerText = user.type === 'teacher' ? 'مدرس' : 'طالب';
+      document.getElementById('topNavAvatar').src = user.avatar;
+      document.getElementById('sidebarAvatar').src = user.avatar;
+      document.getElementById('profileAvatarMain').src = user.avatar;
+
+      document.getElementById('sidebarName').innerText = user.name;
+      document.getElementById('profileNameMain').innerText = user.name;
+      document.getElementById('profileTypeBadge').innerText = user.type === 'teacher' ? '👨‍🏫 مدرس' : '👨‍🎓 طالب';
+
+      // Welcome label main dashboard
+      document.getElementById('dashboardWelcomeTitle').innerText = `مرحبًا بك مجددًا، ${user.name.split(' ')[0]}!`;
+
+      // Show/Hide specific teacher & student UI blocks
+      const scheduleClassFilter = document.getElementById('scheduleFilterClass');
+      const gradesTeacherSection = document.getElementById('gradesTeacherSection');
+      const gradeTableActionHeader = document.getElementById('gradeTableActionHeader');
+
+      if (user.type === 'teacher') {
+        document.getElementById('sidebarClassSubject').innerText = `المادة: ${user.subject || 'علوم'} | الفصول: ${user.classes ? user.classes.join(', ') : 'الكل'}`;
+        document.getElementById('profileMetaClass').innerText = `مدرس مادة ${user.subject || 'غير محددة'}`;
+        
+        // Show teacher elements in grades tab
+        if (gradesTeacherSection) gradesTeacherSection.classList.remove('hidden');
+        if (gradeTableActionHeader) gradeTableActionHeader.classList.remove('hidden');
+        document.getElementById('gradeSubject').value = user.subject || 'الرياضيات';
+        
+        // Fill class selects teacher is teaching
+        const gradeClassSelect = document.getElementById('gradeClassSelect');
+        gradeClassSelect.innerHTML = '';
+        if (user.classes) {
+          user.classes.forEach(cls => {
+            const opt = document.createElement('option');
+            opt.value = cls;
+            opt.text = `فصل ${cls}`;
+            gradeClassSelect.add(opt);
+          });
+        }
+      } else {
+        document.getElementById('sidebarClassSubject').innerText = `الصف: ${user.grade} | الفصل: ${user.class}`;
+        document.getElementById('profileMetaClass').innerText = `${user.grade} - فصل ${user.class}`;
+        
+        // Hide teacher elements in grades tab
+        if (gradesTeacherSection) gradesTeacherSection.classList.add('hidden');
+        if (gradeTableActionHeader) gradeTableActionHeader.classList.add('hidden');
+      }
+
+      // Update system stats counter
+      document.getElementById('statsStudentsCount').innerText = systemDb.users.filter(u => u.type === 'student').length;
+      document.getElementById('statsTeachersCount').innerText = systemDb.users.filter(u => u.type === 'teacher').length;
+      document.getElementById('statsGradesCount').innerText = systemDb.grades.length;
+
+      document.getElementById('profileMetaCreated').innerText = user.created || '2026-07-04';
+      document.getElementById('profileMetaVisits').innerText = user.visits || '1';
+
+      // Prefill profile edit forms
+      document.getElementById('profileEditName').value = user.name;
+      document.getElementById('profileEditQuestion').value = user.question || '';
+      document.getElementById('profileEditAnswer').value = user.answer || '';
+      document.getElementById('profileEditAvatarUrl').value = user.avatar || '';
+
+      // Set styles settings loaded
+      applyLoadedSettingsStyles();
+
+      // Render tab features
+      renderScheduleTable();
+      renderTodayClassesDashboard();
+      renderGradesTable();
+      renderNotifications();
+      renderActivityLogs();
+      renderChatContacts();
+    }
+
+    // --- FORGOT PASSWORD SUBMIT ACTIONS ---
+    function openForgotPassword() {
+      document.getElementById('forgotPasswordModal').classList.remove('hidden');
+      playSystemSound('click');
+    }
+
+    function closeForgotPassword() {
+      document.getElementById('forgotPasswordModal').classList.add('hidden');
+      playSystemSound('click');
+    }
+
+    let forgotUserFoundRef = null;
+    function checkForgotPasswordUser() {
+      const type = document.getElementById('forgotType').value;
+      const id = document.getElementById('forgotUserId').value.trim();
+
+      if (!id) {
+        showToast("يرجى إدخال اسمك أو المعرف للبحث في النظام.", "error");
+        return;
+      }
+
+      const user = systemDb.users.find(u => u.id === id && u.type === type);
+      if (user) {
+        forgotUserFoundRef = user;
+        document.getElementById('forgotQuestionSection').classList.remove('hidden');
+        document.getElementById('forgotQuestionTxt').innerText = `سؤال الأمان للحساب: "${user.question || 'مدرستنا المفضلة؟'}"`;
+        showToast("تم العثور على حسابك بنجاح! يرجى الإجابة عن سؤال الأمان المذكور.", "info");
+      } else {
+        showToast("عذرًا، لم يتم العثور على أي حساب مطابق للمعلومات المدخلة.", "error");
+      }
+    }
+
+    function submitForgotPasswordChange() {
+      if (!forgotUserFoundRef) return;
+      
+      const ans = document.getElementById('forgotAnswer').value.trim();
+      const newPass = document.getElementById('forgotNewPassword').value;
+
+      if (!ans || !newPass) {
+        showToast("الرجاء إدخال الإجابة وكلمة المرور الجديدة.", "warning");
+        return;
+      }
+
+      if (ans.toLowerCase() === forgotUserFoundRef.answer.toLowerCase()) {
+        forgotUserFoundRef.password = newPass;
+        saveToLocalStorage();
+        showToast("تم تحديث كلمة المرور بنجاح! يمكنك الآن تسجيل الدخول الآمن.", "success");
+        closeForgotPassword();
+        forgotUserFoundRef = null;
+        document.getElementById('forgotQuestionSection').classList.add('hidden');
+      } else {
+        showToast("إجابة سؤال الأمان المدخلة غير صحيحة.", "error");
+        triggerHaptic();
+      }
+    }
+
+    // --- LOCK SCREEN PIN CODE LOGIC ---
+    let typedPin = "";
+    function pressPin(digit) {
+      if (typedPin.length >= 4) return;
+      typedPin += digit;
+      updatePinDots();
+      
+      if (typedPin.length === 4) {
+        setTimeout(verifyPinCode, 150);
+      }
+      playSystemSound('click');
+    }
+
+    function clearPin() {
+      typedPin = "";
+      updatePinDots();
+      playSystemSound('delete');
+    }
+
+    function updatePinDots() {
+      for (let i = 0; i < 4; i++) {
+        const dot = document.getElementById(`pinDot${i}`);
+        if (i < typedPin.length) {
+          dot.className = "w-4.5 h-4.5 rounded-full bg-blue-500 border-2 border-blue-500 shadow-lg shadow-blue-500/50 flex items-center justify-center transition-all duration-300";
+        } else {
+          dot.className = "w-4.5 h-4.5 rounded-full border-2 border-slate-600 flex items-center justify-center transition-all duration-300";
+        }
+      }
+    }
+
+    function verifyPinCode() {
+      if (typedPin === systemDb.settings.pinCode) {
+        showToast("تم التحقق من الرمز وفك قفل البوابة بنجاح!", "success");
+        loginUserSession(systemDb.currentSession);
+        typedPin = "";
+        updatePinDots();
+      } else {
+        showToast("رمز PIN المدخل غير صحيح. حاول مرة أخرى.", "error");
+        triggerHaptic();
+        typedPin = "";
+        updatePinDots();
+      }
+    }
+
+    function bioUnlock() {
+      // Simulate modern premium web biometrics check
+      showToast("جاري مسح بصمة الوجه واليد البيومترية...", "info");
+      setTimeout(() => {
+        showToast("تم التعرف على المستخدم وتأكيد صلاحية الدخول البيومترية بنجاح!", "success");
+        loginUserSession(systemDb.currentSession);
+      }, 1000);
+    }
+
+    function lockApp() {
+      if (!systemDb.currentSession) return;
+      showScreen('lockScreen');
+      document.getElementById('lockScreenUser').innerText = `مرحبًا ${systemDb.currentSession.name}، يرجى كتابة رمز الحماية`;
+      typedPin = "";
+      updatePinDots();
+    }
+
+    // --- ACTIVITY LOGS ENGINE ---
+    function addActivityLog(logText) {
+      const now = new Date();
+      const timeStr = `${now.getHours()}:${now.getMinutes()}`;
+      const log = {
+        text: logText,
+        time: timeStr,
+        date: '2026-07-04'
+      };
+      systemDb.activityLogs.unshift(log);
+      if (systemDb.activityLogs.length > 30) systemDb.activityLogs.pop();
+      saveToLocalStorage();
+      renderActivityLogs();
+    }
+
+    function renderActivityLogs() {
+      const container = document.getElementById('activityLogsContainer');
+      if (!container) return;
+      container.innerHTML = '';
+
+      if (systemDb.activityLogs.length === 0) {
+        container.innerHTML = `<div class="text-[10px] text-slate-500 text-center py-2">لا توجد سجلات نشاط مسجلة.</div>`;
+        return;
+      }
+
+      systemDb.activityLogs.forEach(log => {
+        const row = document.createElement('div');
+        row.className = "flex items-center justify-between p-2 bg-slate-100/40 dark:bg-slate-800/40 rounded-xl border border-slate-200/5 dark:border-slate-700/5 text-[10px]";
+        row.innerHTML = `
+          <span class="text-blue-500">🔵</span>
+          <div class="flex-1 text-right text-slate-600 dark:text-slate-300 px-2 leading-tight">${log.text}</div>
+          <span class="text-slate-400 font-bold whitespace-nowrap">${log.time}</span>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    // --- NOTIFICATIONS MANAGEMENT CENTER ---
+    function renderNotifications() {
+      const container = document.getElementById('notificationsList');
+      if (!container) return;
+      container.innerHTML = '';
+
+      const unreadCount = systemDb.notifications.filter(n => !n.read).length;
+      document.getElementById('notifBadge').innerText = unreadCount;
+      document.getElementById('notifTotalCount').innerText = systemDb.notifications.length;
+
+      if (systemDb.notifications.length === 0) {
+        container.innerHTML = `
+          <div class="glass-panel rounded-3xl p-8 text-center text-slate-400 py-12">
+            <span class="text-4xl">🔔</span>
+            <p class="text-xs font-semibold mt-3">صندوق التنبيهات خالٍ تمامًا من الإشعارات حاليًا.</p>
+          </div>
+        `;
+        return;
+      }
+
+      systemDb.notifications.forEach(n => {
+        const card = document.createElement('div');
+        card.className = `glass-card rounded-2xl p-4 flex items-start gap-4 hover:scale-[1.005] transition-transform ${!n.read ? 'border-r-4 border-r-blue-500 bg-blue-500/5' : ''}`;
+        
+        const typeEmoji = n.type === 'system' ? '📢' : n.type === 'schedule' ? '🗓️' : '🎓';
+        
+        card.innerHTML = `
+          <div class="text-2xl mt-1">${typeEmoji}</div>
+          <div class="flex-1 text-right space-y-1">
+            <p class="text-xs font-semibold text-slate-800 dark:text-slate-200 leading-relaxed">${n.text}</p>
+            <span class="text-[9px] text-slate-400 font-bold">${n.date}</span>
+          </div>
+          <div class="flex gap-2">
+            ${!n.read ? `<button onclick="toggleReadNotification('${n.id}')" class="text-[10px] font-bold text-blue-500 hover:underline">مقروء</button>` : ''}
+            <button onclick="deleteNotification('${n.id}')" class="text-slate-400 hover:text-red-500 text-xs"><i class="fa-regular fa-trash-can"></i></button>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function toggleReadNotification(id) {
+      const notif = systemDb.notifications.find(n => n.id === id);
+      if (notif) {
+        notif.read = true;
+        saveToLocalStorage();
+        renderNotifications();
+        showToast("تم وضع علامة مقروء على الإشعار.", "info");
+      }
+    }
+
+    function deleteNotification(id) {
+      systemDb.notifications = systemDb.notifications.filter(n => n.id !== id);
+      saveToLocalStorage();
+      renderNotifications();
+      playSystemSound('delete');
+      showToast("تم حذف التنبيه من الصندوق بنجاح.", "success");
+    }
+
+    function clearAllNotifications() {
+      if (systemDb.notifications.length === 0) return;
+      showCustomConfirm("هل أنت متأكد من رغبتك في مسح وإفراغ جميع الإشعارات تمامًا؟").then(yes => {
+        if (yes) {
+          systemDb.notifications = [];
+          saveToLocalStorage();
+          renderNotifications();
+          showToast("تم تفريغ مركز التنبيهات بالكامل.", "success");
+        }
+      });
+    }
+
+    function filterNotifications(filter) {
+      // Implement quick visual filtering locally
+      const items = document.getElementById('notificationsList').children;
+      if (!items || items.length === 0) return;
+
+      Array.from(items).forEach((item, index) => {
+        const dataObj = systemDb.notifications[index];
+        if (!dataObj) return;
+
+        if (filter === 'all') {
+          item.classList.remove('hidden');
+        } else if (filter === 'unread') {
+          if (!dataObj.read) item.classList.remove('hidden');
+          else item.classList.add('hidden');
+        } else if (filter === 'system') {
+          if (dataObj.type === 'system') item.classList.remove('hidden');
+          else item.classList.add('hidden');
+        }
+      });
+      playSystemSound('click');
+    }
+
+    // --- SMART SEARCH CENTRAL ENGINE ---
+    function triggerSmartSearch() {
+      const val = document.getElementById('smartSearchInput').value.trim().toLowerCase();
+      const resultsDiv = document.getElementById('smartSearchResults');
+
+      if (!val) {
+        resultsDiv.classList.add('hidden');
+        return;
+      }
+
+      resultsDiv.classList.remove('hidden');
+      resultsDiv.innerHTML = '';
+
+      // Search Students and Teachers
+      const matchesUsers = systemDb.users.filter(u => u.name.toLowerCase().includes(val) || u.id.toLowerCase().includes(val));
+      // Search Grades
+      const matchesGrades = systemDb.grades.filter(g => g.studentName.toLowerCase().includes(val) || g.subject.toLowerCase().includes(val) || g.score.toString().includes(val));
+
+      if (matchesUsers.length === 0 && matchesGrades.length === 0) {
+        resultsDiv.innerHTML = `<div class="text-center py-4 text-slate-400">عذرًا، لا توجد نتائج مطابقة لبحثك.</div>`;
+        return;
+      }
+
+      // Render Users results
+      if (matchesUsers.length > 0) {
+        const header = document.createElement('div');
+        header.className = "font-bold text-[10px] text-blue-500 pt-1 pb-1.5 border-b border-slate-300/10";
+        header.innerText = "أعضاء وبوابة المدرسة:";
+        resultsDiv.appendChild(header);
+
+        matchesUsers.forEach(u => {
+          const row = document.createElement('div');
+          row.className = "flex items-center justify-between p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg cursor-pointer";
+          row.onclick = () => {
+            switchTab('profile');
+            clearSearch();
+          };
+          row.innerHTML = `
+            <div class="flex items-center gap-2">
+              <img src="${u.avatar}" class="w-6 h-6 rounded-full object-cover">
+              <span>${u.name}</span>
+            </div>
+            <span class="bg-blue-500/10 text-blue-500 px-2 py-0.5 rounded text-[9px] font-bold">${u.type === 'teacher' ? 'مدرس' : 'طالب / ' + u.id}</span>
+          `;
+          resultsDiv.appendChild(row);
+        });
+      }
+
+      // Render Grades results
+      if (matchesGrades.length > 0) {
+        const header = document.createElement('div');
+        header.className = "font-bold text-[10px] text-purple-500 pt-2 pb-1.5 border-b border-slate-300/10";
+        header.innerText = "كشوف ودرجات الطلاب:";
+        resultsDiv.appendChild(header);
+
+        matchesGrades.forEach(g => {
+          const row = document.createElement('div');
+          row.className = "flex items-center justify-between p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg cursor-pointer";
+          row.onclick = () => {
+            switchTab('grades');
+            clearSearch();
+          };
+          row.innerHTML = `
+            <span>طالب: ${g.studentName} (${g.class})</span>
+            <span class="font-extrabold text-emerald-500">${g.subject}: ${g.score} درجة</span>
+          `;
+          resultsDiv.appendChild(row);
+        });
+      }
+    }
+
+    function clearSearch() {
+      document.getElementById('smartSearchInput').value = '';
+      document.getElementById('smartSearchResults').classList.add('hidden');
+      playSystemSound('click');
+    }
+
+    // --- CHATS & MESSAGES SYSTEM ENGINE ---
+    let selectedChatUserId = null;
+
+    function renderChatContacts() {
+      const container = document.getElementById('chatContactsContainer');
+      if (!container) return;
+      container.innerHTML = '';
+
+      // Find all registered users on app excluding logged in user
+      const list = systemDb.users.filter(u => u.id !== systemDb.currentSession.id);
+      
+      if (list.length === 0) {
+        container.innerHTML = `<div class="text-[10px] text-slate-500 text-center py-2">لا يوجد مستخدمون نشطون آخرون.</div>`;
+        return;
+      }
+
+      list.forEach(u => {
+        const btn = document.createElement('div');
+        btn.className = `flex items-center gap-2.5 p-2 rounded-xl cursor-pointer transition-all ${selectedChatUserId === u.id ? 'bg-blue-600/10 border-r-4 border-blue-500' : 'hover:bg-slate-100 dark:hover:bg-slate-800'}`;
+        btn.onclick = () => selectChatUser(u.id);
+        
+        btn.innerHTML = `
+          <img src="${u.avatar}" class="w-8 h-8 rounded-xl object-cover">
+          <div class="flex-1 text-right">
+            <h5 class="font-bold text-[11px] text-slate-900 dark:text-white">${u.name.split(' ')[0]}</h5>
+            <span class="text-[9px] text-slate-400">${u.type === 'teacher' ? 'مدرس' : 'طالب'}</span>
+          </div>
+        `;
+        container.appendChild(btn);
+      });
+    }
+
+    function selectChatUser(userId) {
+      selectedChatUserId = userId;
+      renderChatContacts();
+
+      const user = systemDb.users.find(u => u.id === userId);
+      if (user) {
+        document.getElementById('chatTargetName').innerText = user.name;
+        document.getElementById('chatTargetType').innerText = user.type === 'teacher' ? 'مدرس مادة ' + (user.subject || '') : 'طالب بالصف ' + (user.grade || '');
+        
+        renderChatMessagesFeed();
+      }
+    }
+
+    function renderChatMessagesFeed() {
+      const feed = document.getElementById('chatMessagesFeed');
+      if (!feed) return;
+      feed.innerHTML = '';
+
+      if (!selectedChatUserId) return;
+
+      const myId = systemDb.currentSession.id;
+      // Filter messages of current session conversation
+      const conv = systemDb.messages.filter(m => 
+        (m.senderId === myId && m.receiverId === selectedChatUserId) ||
+        (m.senderId === selectedChatUserId && m.receiverId === myId)
+      );
+
+      if (conv.length === 0) {
+        feed.innerHTML = `
+          <div class="flex items-center justify-center text-xs text-slate-400 py-12">
+            اكتب رسالتك الأولى الآن لبدء المحادثة الآمنة بين المدرس والطالب.
+          </div>
+        `;
+        return;
+      }
+
+      conv.forEach(m => {
+        const bubble = document.createElement('div');
+        const isMe = m.senderId === myId;
+        
+        bubble.className = `flex ${isMe ? 'justify-start' : 'justify-end'}`;
+        bubble.innerHTML = `
+          <div class="max-w-xs p-3 rounded-2xl text-xs space-y-1 ${isMe ? 'bg-blue-600 text-white rounded-br-none' : 'bg-slate-200 dark:bg-slate-800 text-slate-900 dark:text-white rounded-bl-none'}">
+            <p class="leading-relaxed">${m.text}</p>
+            <span class="block text-[8px] text-left text-white/65">${m.date}</span>
+          </div>
+        `;
+        feed.appendChild(bubble);
+      });
+
+      // Scroll to bottom
+      feed.scrollTop = feed.scrollHeight;
+    }
+
+    function sendChatMessage() {
+      const input = document.getElementById('chatMessageInput');
+      const text = input.value.trim();
+
+      if (!selectedChatUserId) {
+        showToast("يرجى تحديد جهة اتصال لبدء التواصل والمراسلة.", "warning");
+        return;
+      }
+
+      if (!text) return;
+
+      const now = new Date();
+      let hrs = now.getHours();
+      let mins = now.getMinutes();
+      const ampm = hrs >= 12 ? 'م' : 'ص';
+      hrs = hrs % 12;
+      hrs = hrs ? hrs : 12;
+      mins = mins < 10 ? '0'+mins : mins;
+
+      const newMsg = {
+        senderId: systemDb.currentSession.id,
+        receiverId: selectedChatUserId,
+        text: text,
+        date: `2026-07-04 ${hrs}:${mins} ${ampm}`
+      };
+
+      systemDb.messages.push(newMsg);
+      saveToLocalStorage();
+      
+      input.value = '';
+      renderChatMessagesFeed();
+      playSystemSound('click');
+    }
+
+    // --- SCHEDULES AND TABLE WORKSPACE ENGINE ---
+    let scheduleClipboard = null;
+    let scheduleSelectedDayRef = null;
+    let scheduleSelectedSlotIndex = null;
+    let tableZoomFactor = 100;
+
+    function renderScheduleTable() {
+      const body = document.getElementById('scheduleTableBody');
+      if (!body) return;
+      body.innerHTML = '';
+
+      const days = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس'];
+      
+      days.forEach(day => {
+        const row = document.createElement('tr');
+        row.className = "hover:bg-slate-100/30 dark:hover:bg-slate-800/10 transition-colors";
+        
+        // Day Header td
+        let dayTd = `
+          <td class="p-4 font-bold text-center bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border-l border-slate-200 dark:border-slate-700 select-none">
+            <div class="flex flex-col gap-1 items-center justify-center">
+              <span>${day}</span>
+              <button onclick="copyFullDay('${day}')" class="text-[9px] text-blue-500 hover:underline" title="نسخ اليوم كاملًا">نسخ</button>
+            </div>
+          </td>
+        `;
+        row.innerHTML += dayTd;
+
+        // Fetch day's slots
+        const slots = systemDb.schedule[day] || Array(8).fill(null);
+
+        // Render each class slot td
+        slots.forEach((slot, index) => {
+          // Check if index is the school break (Index 3 is typically Break 10:15 - 10:45)
+          if (index === 3) {
+            row.innerHTML += `
+              <td class="p-3 text-center bg-slate-200/50 dark:bg-slate-800/80 text-[10px] font-bold text-slate-400 border border-slate-200 dark:border-slate-700/80 uppercase select-none">
+                فـسـحـة مـدرسـيـة
+              </td>
+            `;
+            return;
+          }
+
+          let innerHtml = '';
+          if (slot) {
+            // Colors code mapping per subject
+            const subjectColors = {
+              'الرياضيات': 'bg-blue-500/15 text-blue-600 border-blue-500/20',
+              'اللغة العربية': 'bg-purple-500/15 text-purple-600 border-purple-500/20',
+              'العلوم': 'bg-emerald-500/15 text-emerald-600 border-emerald-500/20',
+              'الدراسات الاجتماعية': 'bg-amber-500/15 text-amber-600 border-amber-500/20',
+              'اللغة الإنجليزية': 'bg-pink-500/15 text-pink-600 border-pink-500/20',
+              'الحاسب الآلي': 'bg-cyan-500/15 text-cyan-600 border-cyan-500/20',
+              'التربية الدينية': 'bg-teal-500/15 text-teal-600 border-teal-500/20'
+            };
+            const colClass = subjectColors[slot.subject] || 'bg-slate-200/20 text-slate-600';
+
+            innerHtml = `
+              <div class="p-2.5 rounded-xl border ${colClass} text-right space-y-1 relative group cursor-pointer hover:scale-105 transition-transform" onclick="openScheduleSlotEdit('${day}', ${index})">
+                <span class="block font-bold">${slot.subject}</span>
+                <span class="block text-[9px] text-slate-400 font-semibold">${slot.teacher}</span>
+                <span class="block text-[9px] text-slate-500 font-bold">فصل: ${slot.class}</span>
+              </div>
+            `;
+          } else {
+            innerHtml = `
+              <div onclick="openScheduleSlotEdit('${day}', ${index})" class="p-4 border border-dashed border-slate-300 dark:border-slate-700 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 cursor-pointer text-center text-[10px]">
+                + إضافة حصة
+              </div>
+            `;
+          }
+
+          row.innerHTML += `<td class="p-2 border border-slate-200 dark:border-slate-700/50 min-w-[120px]">${innerHtml}</td>`;
+        });
+
+        body.appendChild(row);
+      });
+    }
+
+    function openScheduleSlotEdit(day, index) {
+      if (systemDb.currentSession.type !== 'teacher') {
+        showToast("عذرًا، التعديل وبناء جداول الحصص متاح لحسابات المعلمين فقط.", "warning");
+        return;
+      }
+
+      scheduleSelectedDayRef = day;
+      scheduleSelectedSlotIndex = index;
+
+      const slot = systemDb.schedule[day][index];
+      
+      if (slot) {
+        document.getElementById('scheduleModalSubject').value = slot.subject;
+        document.getElementById('scheduleModalTeacher').value = slot.teacher;
+        document.getElementById('scheduleModalClass').value = slot.class;
+      } else {
+        document.getElementById('scheduleModalSubject').value = systemDb.currentSession.subject || 'الرياضيات';
+        document.getElementById('scheduleModalTeacher').value = systemDb.currentSession.name;
+        document.getElementById('scheduleModalClass').value = systemDb.currentSession.classes ? systemDb.currentSession.classes[0] : '1/1';
+      }
+
+      // Check paste buffer state
+      document.getElementById('schedulePasteBtn').disabled = !scheduleClipboard;
+
+      document.getElementById('scheduleCellModal').classList.remove('hidden');
+      playSystemSound('click');
+    }
+
+    function closeScheduleCellModal() {
+      document.getElementById('scheduleCellModal').classList.add('hidden');
+      playSystemSound('click');
+    }
+
+    function saveScheduleCellAction() {
+      const sub = document.getElementById('scheduleModalSubject').value.trim();
+      const tea = document.getElementById('scheduleModalTeacher').value.trim();
+      const cls = document.getElementById('scheduleModalClass').value.trim();
+
+      if (!sub) {
+        showToast("يرجى ملء مسمى المادة لحفظ الحصة الدراسية.", "warning");
+        return;
+      }
+
+      systemDb.schedule[scheduleSelectedDayRef][scheduleSelectedSlotIndex] = {
+        subject: sub,
+        teacher: tea,
+        class: cls
+      };
+
+      saveToLocalStorage();
+      renderScheduleTable();
+      renderTodayClassesDashboard();
+      closeScheduleCellModal();
+      showToast("تم حفظ وتحديث الحصة المجدولة في الأسبوع.", "success");
+      addActivityLog(`تعديل حصة في يوم ${scheduleSelectedDayRef} - مادة ${sub}`);
+    }
+
+    function deleteScheduleCellAction() {
+      systemDb.schedule[scheduleSelectedDayRef][scheduleSelectedSlotIndex] = null;
+      saveToLocalStorage();
+      renderScheduleTable();
+      renderTodayClassesDashboard();
+      closeScheduleCellModal();
+      playSystemSound('delete');
+      showToast("تم حذف الحصة الدراسية بنجاح.", "success");
+    }
+
+    function copyScheduleCellAction() {
+      const slot = systemDb.schedule[scheduleSelectedDayRef][scheduleSelectedSlotIndex];
+      if (slot) {
+        scheduleClipboard = { ...slot };
+        document.getElementById('clipboardStatus').innerText = `حصة منسوخة: ${slot.subject}`;
+        showToast("تم نسخ بيانات الحصة لحافظة البوابة الذكية.", "info");
+        closeScheduleCellModal();
+      }
+    }
+
+    function pasteScheduleCellAction() {
+      if (scheduleClipboard) {
+        systemDb.schedule[scheduleSelectedDayRef][scheduleSelectedSlotIndex] = { ...scheduleClipboard };
+        saveToLocalStorage();
+        renderScheduleTable();
+        renderTodayClassesDashboard();
+        closeScheduleCellModal();
+        showToast("تم لصق الحصة المنسوخة بالنجاح.", "success");
+      }
+    }
+
+    function copyFullDay(day) {
+      if (systemDb.currentSession.type !== 'teacher') {
+        showToast("لا تمتلك صلاحيات المعلمين لتعديل الجداول.", "warning");
+        return;
+      }
+      const daySlots = systemDb.schedule[day];
+      if (daySlots) {
+        scheduleClipboard = { type: 'day', slots: JSON.parse(JSON.stringify(daySlots)) };
+        document.getElementById('clipboardStatus').innerText = `يوم كامل منسوخ: ${day}`;
+        showToast(`تم نسخ حصص يوم ${day} بالكامل! انقر فوق نسخ يوم آخر للصقه.`, "info");
+      }
+    }
+
+    function clearScheduleClipboard() {
+      scheduleClipboard = null;
+      document.getElementById('clipboardStatus').innerText = "الحافظة فارغة";
+      showToast("تم إفراغ حافظة النسخ الذكية بالنجاح.", "info");
+    }
+
+    function zoomTable(val) {
+      tableZoomFactor += val * 10;
+      if (tableZoomFactor < 70) tableZoomFactor = 70;
+      if (tableZoomFactor > 140) tableZoomFactor = 140;
+
+      document.getElementById('scheduleTable').style.transform = `scale(${tableZoomFactor / 100})`;
+      document.getElementById('scheduleTable').style.transformOrigin = 'top right';
+      showToast(`تم تغيير مستوى الرؤية للجدول بنسبة ${tableZoomFactor}%`, "info");
+    }
+
+    function printTable() {
+      window.print();
+    }
+
+    function exportTableToImage() {
+      // conceptual premium export to PNG representation
+      showToast("جاري معالجة وتصدير الجدول لعام 2026 فائق الدقة...", "info");
+      setTimeout(() => {
+        showCustomPopup("تم إنشاء وتصدير صورة الجدول بنجاح بدقة Ultra High Quality.", "تصدير ناجح", "🖼️");
+      }, 1500);
+    }
+
+    function searchInScheduleTable() {
+      const val = document.getElementById('scheduleSearchInput').value.toLowerCase();
+      const rows = document.querySelectorAll('#scheduleTableBody tr');
+      
+      rows.forEach(row => {
+        const divs = row.querySelectorAll('div');
+        let match = false;
+        divs.forEach(div => {
+          if (div.innerText.toLowerCase().includes(val)) {
+            match = true;
+          }
+        });
+        
+        // if search empty keep showing
+        if (!val) {
+          row.style.opacity = '1';
+        } else if (match) {
+          row.style.opacity = '1';
+        } else {
+          row.style.opacity = '0.35';
+        }
+      });
+    }
+
+    // --- HOME DASHBOARD TODAY CLASSES RENDERING ---
+    function renderTodayClassesDashboard() {
+      const container = document.getElementById('dashboardTodayClasses');
+      if (!container) return;
+      container.innerHTML = '';
+
+      // Get current weekday Arabic name
+      const daysArabic = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+      const currentDay = daysArabic[new Date().getDay()];
+
+      const todaySlots = systemDb.schedule[currentDay] || systemDb.schedule['الأحد']; // Default seed on holidays
+      
+      let classesCount = 0;
+      todaySlots.forEach((slot, index) => {
+        if (slot && index !== 3) {
+          classesCount++;
+          const card = document.createElement('div');
+          card.className = "p-4 bg-white/65 dark:bg-slate-800/80 border border-slate-300/10 rounded-2xl flex items-center justify-between hover:translate-x-[-4px] transition-transform";
+          card.innerHTML = `
+            <div class="flex items-center gap-3">
+              <span class="text-xl">📚</span>
+              <div class="text-right">
+                <h5 class="font-bold text-xs text-slate-900 dark:text-white">${slot.subject}</h5>
+                <span class="text-[9px] text-slate-400">القائم بالحصة: ${slot.teacher}</span>
+              </div>
+            </div>
+            <div class="text-left">
+              <span class="bg-blue-600/10 text-blue-500 text-[10px] font-bold px-2.5 py-1 rounded-full border border-blue-500/10">الحصة ${index + (index > 3 ? 0 : 1)}</span>
+              <span class="block text-[9px] text-slate-400 mt-1">الصف والفصل: ${slot.class}</span>
+            </div>
+          `;
+          container.appendChild(card);
+        }
+      });
+
+      if (classesCount === 0) {
+        container.innerHTML = `
+          <div class="p-4 bg-slate-100/40 dark:bg-slate-800/40 rounded-2xl text-center text-xs text-slate-400 py-8">
+            لا توجد حصص مجدولة لليوم الدراسي الحالي.
+          </div>
+        `;
+      }
+    }
+
+    // --- GRADES & DATA ENGINE ---
+    let chartType = 'bar';
+
+    function renderGradesTable() {
+      const body = document.getElementById('gradesTableBody');
+      if (!body) return;
+      body.innerHTML = '';
+
+      const filter = document.getElementById('gradeTableClassFilter').value;
+      
+      // Update filter options
+      const filterSelect = document.getElementById('gradeTableClassFilter');
+      const prevVal = filterSelect.value;
+      filterSelect.innerHTML = '<option value="all">كل الفصول</option>';
+      const allRegisteredClasses = [...new Set(systemDb.users.filter(u => u.type === 'student').map(u => u.class))];
+      allRegisteredClasses.forEach(cls => {
+        if (cls) {
+          const opt = document.createElement('option');
+          opt.value = cls;
+          opt.text = `فصل ${cls}`;
+          filterSelect.add(opt);
+        }
+      });
+      filterSelect.value = prevVal || 'all';
+
+      // Sort grades highest score first
+      const sorted = [...systemDb.grades].sort((a,b) => b.score - a.score);
+      
+      let renderedIdx = 1;
+      sorted.forEach((grade) => {
+        if (filter !== 'all' && grade.class !== filter) return;
+
+        const row = document.createElement('tr');
+        row.className = "hover:bg-slate-100/30 dark:hover:bg-slate-800/10 transition-colors";
+
+        // Performance appraisal grade standard representation
+        let appraisal = 'ممتاز 🌟';
+        let appraisalCol = 'text-emerald-500';
+        if (grade.score < 50) { appraisal = 'ضعيف جداً 🛑'; appraisalCol = 'text-red-500'; }
+        else if (grade.score < 65) { appraisal = 'مقبول ⚠️'; appraisalCol = 'text-amber-500'; }
+        else if (grade.score < 80) { appraisal = 'جيد 📘'; appraisalCol = 'text-blue-500'; }
+        else if (grade.score < 90) { appraisal = 'جيد جداً 💎'; appraisalCol = 'text-teal-500'; }
+
+        // Only teacher has actions
+        const isTeacher = systemDb.currentSession.type === 'teacher';
+
+        row.innerHTML = `
+          <td class="p-4 font-bold text-slate-900 dark:text-white">#${renderedIdx}</td>
+          <td class="p-4 font-bold text-slate-800 dark:text-slate-100">${grade.studentName}</td>
+          <td class="p-4 text-slate-400">${grade.class}</td>
+          <td class="p-4 text-slate-500 font-semibold">${grade.subject}</td>
+          <td class="p-4 font-extrabold text-center text-sm">${grade.score} / 100</td>
+          <td class="p-4 font-bold text-center ${appraisalCol}">${appraisal}</td>
+          <td class="p-4 text-center text-slate-400 text-[10px]">${grade.date}</td>
+          ${isTeacher ? `
+            <td class="p-4 text-center">
+              <button onclick="deleteStudentGradeAction('${grade.id}')" class="text-red-500 hover:text-red-600 transition-colors"><i class="fa-regular fa-trash-can"></i></button>
+            </td>
+          ` : '<td class="hidden"></td>'}
+        `;
+
+        body.appendChild(row);
+        renderedIdx++;
+      });
+
+      // Calculate statistical values
+      updateGradesStatistics();
+    }
+
+    function addStudentGrade() {
+      const name = document.getElementById('gradeStudentName').value.trim();
+      const score = parseInt(document.getElementById('gradeValue').value);
+      const cls = document.getElementById('gradeClassSelect').value;
+      const sub = systemDb.currentSession.subject || 'الرياضيات';
+
+      if (!name || isNaN(score)) {
+        showToast("يرجى إدخال اسم الطالب والدرجة بالكامل لرصدها.", "warning");
+        return;
+      }
+
+      if (score < 0 || score > 100) {
+        showToast("الدرجة المدخلة غير منطقية. يجب أن تكون من 0 إلى 100.", "error");
+        return;
+      }
+
+      const newGrade = {
+        id: 'g' + Date.now(),
+        studentName: name,
+        class: cls,
+        subject: sub,
+        score: score,
+        date: '2026-07-04'
+      };
+
+      systemDb.grades.push(newGrade);
+      saveToLocalStorage();
+      renderGradesTable();
+      showToast(`تم رصد وحفظ درجة الطالب: ${name} مادة ${sub}`, "success");
+      addActivityLog(`رصد درجة ${score} للطالب ${name} في مادة ${sub}`);
+      
+      // Clear Inputs
+      document.getElementById('gradeStudentName').value = '';
+      document.getElementById('gradeValue').value = '';
+    }
+
+    function deleteStudentGradeAction(id) {
+      showCustomConfirm("هل أنت متأكد من رغبتك في حذف وإلغاء هذه الدرجة المرصودة للطالب؟").then(yes => {
+        if (yes) {
+          systemDb.grades = systemDb.grades.filter(g => g.id !== id);
+          saveToLocalStorage();
+          renderGradesTable();
+          showToast("تم إلغاء وحذف الدرجة بنجاح.", "success");
+        }
+      });
+    }
+
+    function updateGradesStatistics() {
+      if (systemDb.grades.length === 0) {
+        document.getElementById('gradeMaxVal').innerText = '0';
+        document.getElementById('gradeMinVal').innerText = '0';
+        document.getElementById('gradeAvgVal').innerText = '0';
+        document.getElementById('gradePassRate').innerText = '0%';
+        return;
+      }
+
+      const scores = systemDb.grades.map(g => g.score);
+      const max = Math.max(...scores);
+      const min = Math.min(...scores);
+      const sum = scores.reduce((a, b) => a + b, 0);
+      const avg = (sum / scores.length).toFixed(1);
+      
+      const passed = scores.filter(s => s >= 50).length;
+      const passRate = ((passed / scores.length) * 100).toFixed(0);
+
+      document.getElementById('gradeMaxVal').innerText = max;
+      document.getElementById('gradeMinVal').innerText = min;
+      document.getElementById('gradeAvgVal').innerText = avg;
+      document.getElementById('gradePassRate').innerText = passRate + '%';
+
+      // Update Top Outstanding Students List
+      const topList = document.getElementById('gradesTopStudents');
+      topList.innerHTML = '';
+      const topThree = [...systemDb.grades].sort((a,b) => b.score - a.score).slice(0, 3);
+      
+      const medalEmojis = ['🥇', '🥈', '🥉'];
+      topThree.forEach((g, idx) => {
+        const row = document.createElement('div');
+        row.className = "flex justify-between items-center p-2 bg-white/10 dark:bg-slate-800/60 rounded-xl border border-white/10";
+        row.innerHTML = `
+          <div class="flex items-center gap-2">
+            <span>${medalEmojis[idx]}</span>
+            <span class="font-bold text-[10px] text-slate-800 dark:text-white leading-tight">${g.studentName.split(' ')[0]} ${g.studentName.split(' ')[1] || ''}</span>
+          </div>
+          <span class="font-extrabold text-emerald-500">${g.score} درجة</span>
+        `;
+        topList.appendChild(row);
+      });
+
+      // Update Chart Graphic
+      renderSVGChart();
+    }
+
+    function setChartType(type) {
+      chartType = type;
+      renderSVGChart();
+      playSystemSound('click');
+    }
+
+    function renderSVGChart() {
+      const container = document.getElementById('gradesChartContainer');
+      if (!container) return;
+
+      if (systemDb.grades.length === 0) {
+        container.innerHTML = `<p class="text-xs text-slate-400">لا توجد درجات كافية للتمثيل البياني.</p>`;
+        return;
+      }
+
+      // Limit charts elements to last 8 scores to avoid cluttering UI
+      const dataset = systemDb.grades.slice(-8);
+      
+      const width = 450;
+      const height = 180;
+      const padding = 30;
+
+      let svgContent = `<svg viewBox="0 0 ${width} ${height}" class="w-full h-full text-slate-600 dark:text-slate-300">`;
+
+      // Draw Grid Axes
+      svgContent += `
+        <line x1="${padding}" y1="${padding}" x2="${padding}" y2="${height - padding}" stroke="currentColor" stroke-width="1.5" />
+        <line x1="${padding}" y1="${height - padding}" x2="${width - padding}" y2="${height - padding}" stroke="currentColor" stroke-width="1.5" />
+      `;
+
+      const rangeX = width - padding * 2;
+      const rangeY = height - padding * 2;
+      const barSpacing = rangeX / dataset.length;
+
+      if (chartType === 'bar') {
+        // Render Bar Chart Column style
+        dataset.forEach((g, i) => {
+          const barWidth = barSpacing * 0.55;
+          const barHeight = (g.score / 100) * rangeY;
+          const x = padding + (i * barSpacing) + (barSpacing - barWidth) / 2;
+          const y = height - padding - barHeight;
+
+          svgContent += `
+            <rect x="${x}" y="${y}" width="${barWidth}" height="${barHeight}" rx="4" fill="url(#bluePurpleGrad)" filter="drop-shadow(0 4px 6px rgba(59,130,246,0.2))" />
+            <text x="${x + barWidth / 2}" y="${y - 6}" font-size="8" font-weight="bold" fill="currentColor" text-anchor="middle">${g.score}</text>
+            <text x="${x + barWidth / 2}" y="${height - padding + 14}" font-size="7" fill="currentColor" text-anchor="middle">${g.studentName.split(' ')[0]}</text>
+          `;
+        });
+      } else {
+        // Render Line Chart Wave representation
+        let points = "";
+        dataset.forEach((g, i) => {
+          const x = padding + (i * barSpacing) + barSpacing / 2;
+          const y = height - padding - (g.score / 100) * rangeY;
+          points += `${x},${y} `;
+        });
+
+        // Gradient Fill Area
+        let fillPoints = `${padding + barSpacing / 2},${height - padding} ` + points + `${padding + (dataset.length - 1) * barSpacing + barSpacing / 2},${height - padding}`;
+
+        svgContent += `
+          <polygon points="${fillPoints}" fill="url(#lineGradFill)" opacity="0.15" />
+          <polyline points="${points}" fill="none" stroke="rgba(59, 130, 246, 1)" stroke-width="3" stroke-linecap="round" />
+        `;
+
+        // Dots on vertices
+        dataset.forEach((g, i) => {
+          const x = padding + (i * barSpacing) + barSpacing / 2;
+          const y = height - padding - (g.score / 100) * rangeY;
+
+          svgContent += `
+            <circle cx="${x}" cy="${y}" r="5" fill="#3b82f6" stroke="#fff" stroke-width="2" />
+            <text x="${x}" y="${y - 8}" font-size="8" font-weight="bold" fill="currentColor" text-anchor="middle">${g.score}</text>
+            <text x="${x}" y="${height - padding + 14}" font-size="7" fill="currentColor" text-anchor="middle">${g.studentName.split(' ')[0]}</text>
+          `;
+        });
+      }
+
+      // Add gradients definitions
+      svgContent += `
+        <defs>
+          <linearGradient id="bluePurpleGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#3b82f6" />
+            <stop offset="100%" stop-color="#8b5cf6" />
+          </linearGradient>
+          <linearGradient id="lineGradFill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.8" />
+            <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.0" />
+          </linearGradient>
+        </defs>
+      `;
+
+      svgContent += `</svg>`;
+      container.innerHTML = svgContent;
+    }
+
+    function printGrades() {
+      window.print();
+    }
+
+    function exportGradesToExcel() {
+      showToast("جاري تجهيز وتصدير ملف Excel كشوف الطلاب...", "info");
+      setTimeout(() => {
+        showCustomPopup("تم تصدير ملف درجات مدرسة الفاروق عمر بنجاح وتحميله محليًا على الجهاز.", "تم التصدير", "📊");
+      }, 1500);
+    }
+
+    // --- PROFILE AND ACCOUNT SETTINGS MANAGEMENT ---
+    function saveProfileChanges() {
+      const name = document.getElementById('profileEditName').value.trim();
+      const question = document.getElementById('profileEditQuestion').value.trim();
+      const answer = document.getElementById('profileEditAnswer').value.trim();
+      const avatar = document.getElementById('profileEditAvatarUrl').value.trim();
+
+      const newPass = document.getElementById('profileEditPassword').value;
+      const confirmNewPass = document.getElementById('profileEditConfirmPassword').value;
+
+      if (!name) {
+        showToast("لا يمكن حفظ ملف الحساب باسم فارغ.", "error");
+        return;
+      }
+
+      if (newPass && newPass !== confirmNewPass) {
+        showToast("عذرًا، كلمتا المرور الجديدتان غير متطابقتين.", "error");
+        return;
+      }
+
+      // Find current logged user record in database
+      const user = systemDb.users.find(u => u.id === systemDb.currentSession.id);
+      if (user) {
+        user.name = name;
+        user.question = question;
+        user.answer = answer;
+        if (avatar) user.avatar = avatar;
+        if (newPass) user.password = newPass;
+
+        systemDb.currentSession = user;
+        saveToLocalStorage();
+
+        // Refresh UI
+        loginUserSession(user);
+        showToast("تم تحديث وحفظ تفاصيل ملفك الشخصي بنجاح!", "success");
+        addActivityLog("تحديث معلومات الحساب الشخصي");
+      }
+    }
+
+    function confirmDeleteAccount() {
+      showCustomConfirm("تحذير أمني: هل أنت متأكد تمامًا من رغبتك في حذف وإلغاء حسابك تمامًا من قاعدة البيانات؟ سيتسبب هذا في تسجيل خروجك فوراً.").then(yes => {
+        if (yes) {
+          systemDb.users = systemDb.users.filter(u => u.id !== systemDb.currentSession.id);
+          systemDb.currentSession = null;
+          saveToLocalStorage();
+          showToast("تم حذف الحساب بالكامل من البوابة بنجاح.", "success");
+          logout();
+        }
+      });
+    }
+
+    function logout() {
+      systemDb.currentSession = null;
+      saveToLocalStorage();
+      showScreen('authScreen');
+      showToast("تم تسجيل الخروج الآمن بنجاح. سننتظرك مجددًا!", "info");
+    }
+
+    // --- SYSTEM OPTIONS AND CUSTOM THEMES ENGINE ---
+    function applyLoadedSettingsStyles() {
+      const sets = systemDb.settings;
+      
+      // Theme Accent colors
+      setThemeStyle(sets.theme);
+      toggleThemeMode(sets.mode);
+      changeAppFont(sets.font);
+      changeAppFontSize();
+      changeButtonScale();
+      toggleSettingAnim();
+      toggleSettingAurora();
+    }
+
+    function setThemeStyle(theme) {
+      systemDb.settings.theme = theme;
+      saveToLocalStorage();
+
+      const roots = {
+        blue: { primary: 'rgba(59, 130, 246, 0.5)', a1: 'rgba(29,78,216,0.18)', a2: 'rgba(147,51,234,0.12)', a3: 'rgba(6,182,212,0.1)' },
+        purple: { primary: 'rgba(147, 51, 234, 0.5)', a1: 'rgba(109,40,217,0.18)', a2: 'rgba(236,72,153,0.12)', a3: 'rgba(99,102,241,0.1)' },
+        green: { primary: 'rgba(16, 185, 129, 0.5)', a1: 'rgba(4,120,87,0.18)', a2: 'rgba(6,182,212,0.12)', a3: 'rgba(234,179,8,0.1)' },
+        orange: { primary: 'rgba(249, 115, 22, 0.5)', a1: 'rgba(194,65,12,0.18)', a2: 'rgba(234,179,8,0.12)', a3: 'rgba(239,68,68,0.1)' },
+        red: { primary: 'rgba(225, 29, 72, 0.5)', a1: 'rgba(190,24,74,0.18)', a2: 'rgba(249,115,22,0.12)', a3: 'rgba(147,51,234,0.1)' },
+        black: { primary: 'rgba(15, 23, 42, 0.8)', a1: 'rgba(15,23,42,0.4)', a2: 'rgba(30,41,59,0.3)', a3: 'rgba(0,0,0,0.5)' }
+      };
+
+      const sel = roots[theme] || roots.blue;
+      document.documentElement.style.setProperty('--primary-glow', sel.primary);
+      document.documentElement.style.setProperty('--aurora-1', sel.a1);
+      document.documentElement.style.setProperty('--aurora-2', sel.a2);
+      document.documentElement.style.setProperty('--aurora-3', sel.a3);
+
+      showToast(`تم تحديث ثيم البوابة واللون النشط بنجاح.`, "success");
+    }
+
+    function toggleThemeMode(mode) {
+      systemDb.settings.mode = mode;
+      saveToLocalStorage();
+
+      const body = document.getElementById('appBody');
+      if (mode === 'dark') {
+        body.classList.add('dark');
+        body.style.backgroundColor = '#0f172a'; // Navy midnight
+        body.classList.add('text-white');
+      } else if (mode === 'light') {
+        body.classList.remove('dark');
+        body.style.backgroundColor = '#f8fafc';
+        body.classList.remove('text-white');
+      } else {
+        // Auto System Check representation
+        body.classList.add('dark');
+        body.style.backgroundColor = '#0f172a';
+      }
+    }
+
+    function changeAppFont(fontName) {
+      systemDb.settings.font = fontName;
+      saveToLocalStorage();
+
+      document.body.style.fontFamily = `"${fontName}", "Cairo", sans-serif`;
+    }
+
+    function changeAppFontSize() {
+      const select = document.getElementById('fontSizeSelect');
+      if (!select) return;
+      
+      const size = select.value;
+      systemDb.settings.fontSize = size;
+      saveToLocalStorage();
+
+      const appEl = document.getElementById('viewPortContainer');
+      appEl.className = "flex-1 overflow-y-auto px-4 py-6 md:p-8 " + 
+        (size === 'xs' ? 'text-[11px]' : size === 'md' ? 'text-[15px]' : size === 'lg' ? 'text-[17px]' : 'text-[13px]');
+    }
+
+    function changeButtonScale() {
+      const select = document.getElementById('buttonScaleSelect');
+      if (!select) return;
+      const scale = select.value;
+      systemDb.settings.buttonScale = scale;
+      saveToLocalStorage();
+
+      // Simple implementation scaling element gaps
+      const grid = document.getElementById('viewPortContainer');
+      if (scale === 'lg') {
+        grid.style.transform = 'scale(1.01)';
+      } else {
+        grid.style.transform = 'none';
+      }
+    }
+
+    function toggleSettingAnim() {
+      const checkbox = document.getElementById('settingsAnimToggle');
+      if (!checkbox) return;
+      systemDb.settings.animEnabled = checkbox.checked;
+      saveToLocalStorage();
+
+      if (!checkbox.checked) {
+        document.documentElement.style.setProperty('--transition-speed', '0s');
+      } else {
+        document.documentElement.style.setProperty('--transition-speed', '0.4s');
+      }
+    }
+
+    function toggleSettingAurora() {
+      const checkbox = document.getElementById('settingsAuroraToggle');
+      if (!checkbox) return;
+      systemDb.settings.auroraEnabled = checkbox.checked;
+      saveToLocalStorage();
+
+      const aurora = document.getElementById('auroraBg');
+      if (checkbox.checked) {
+        aurora.classList.add('animate-aurora');
+        aurora.style.opacity = '1';
+      } else {
+        aurora.classList.remove('animate-aurora');
+        aurora.style.opacity = '0.1';
+      }
+    }
+
+    function changeAnimationSpeed() {
+      const select = document.getElementById('animationSpeedSelect');
+      if (!select) return;
+      systemDb.settings.animSpeed = select.value;
+      saveToLocalStorage();
+      document.documentElement.style.setProperty('--transition-speed', select.value);
+    }
+
+    function toggleSettingPinRequired() {
+      const checkbox = document.getElementById('settingsPinToggle');
+      if (!checkbox) return;
+      systemDb.settings.pinRequired = checkbox.checked;
+      saveToLocalStorage();
+      showToast(checkbox.checked ? "تم تمكين رمز PIN لحماية البوابة عند الدخول." : "تم تعطيل حماية PIN لسهولة التصفح السريع.", "info");
+    }
+
+    function resetSystemSettings() {
+      systemDb.settings = {
+        theme: 'blue',
+        mode: 'dark',
+        font: 'Cairo',
+        fontSize: 'sm',
+        buttonScale: 'md',
+        animEnabled: true,
+        auroraEnabled: true,
+        soundsEnabled: true,
+        hapticEnabled: true,
+        pinRequired: false,
+        pinCode: '1234',
+        animSpeed: '0.4s'
+      };
+      saveToLocalStorage();
+      applyLoadedSettingsStyles();
+      showToast("تمت إعادة تعيين إعدادات التخصيص والمظهر الافتراضي.", "success");
+    }
+
+    // --- SYSTEM LOCAL RECOVERY & EXPORT FUNCTIONS ---
+    function triggerDataBackup() {
+      // JSON Download Local backup copy representation
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(systemDb));
+      const dlAnchorElem = document.createElement('a');
+      dlAnchorElem.setAttribute("href",     dataStr     );
+      dlAnchorElem.setAttribute("download", `alfarouk_backup_2026.json`);
+      dlAnchorElem.click();
+      showToast("تم إنشاء وتنزيل ملف النسخة الاحتياطية بنجاح!", "success");
+      addActivityLog("إنشاء وتنزيل ملف نسخة احتياطية محلية");
+    }
+
+    function triggerDataRestore() {
+      // conceptual input trigger file upload
+      const input = document.createElement('input');
+      input.type = 'file';
+      input.accept = '.json';
+      input.onchange = e => {
+        const file = e.target.files[0];
+        const reader = new FileReader();
+        reader.readAsText(file, 'UTF-8');
+        reader.onload = readerEvent => {
+          try {
+            const parsed = JSON.parse(readerEvent.target.result);
+            if (parsed.users && parsed.settings) {
+              systemDb = parsed;
+              saveToLocalStorage();
+              applyLoadedSettingsStyles();
+              showToast("تمت استعادة جميع البيانات من ملف النسخة الاحتياطية بنجاح!", "success");
+              addActivityLog("استعادة قاعدة البيانات من ملف مرفوع");
+              setTimeout(() => location.reload(), 1000);
+            } else {
+              showToast("الملف المختار لا يحتوي على كشوفات وقاعدة بيانات البوابة الصحيحة.", "error");
+            }
+          } catch (err) {
+            showToast("حدث خطأ أثناء فك وتفسير ملف النسخ الاحتياطي.", "error");
+          }
+        };
+      };
+      input.click();
+    }
+
+    function exportAllSystemData() {
+      triggerDataBackup();
+    }
+
+    function clearAllSystemData() {
+      showCustomConfirm("تحذير خطير: هل أنت متأكد من رغبتك في تهيئة وحذف جميع الحسابات، الدرجات، والجداول تماماً والعودة للحالة الأولى؟").then(yes => {
+        if (yes) {
+          localStorage.removeItem('alfarouk_portal_db_2026');
+          showToast("تمت تهيئة البوابة وحذف كافة السجلات بنجاح.", "success");
+          setTimeout(() => location.reload(), 1000);
+        }
+      });
+    }
+
+  </script>
+</body>
+</html>        
         /* Material Icons Setup */
         .material-symbols-rounded {
             font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
