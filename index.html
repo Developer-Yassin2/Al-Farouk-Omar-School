@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>مدرسة الفاروق عمر</title>
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1e3a8a', // Blue
+                        secondary: '#166534', // Green
+                        surface: '#ffffff',
+                        background: '#f8fafc',
+                        textMain: '#0f172a',
+                        textMuted: '#64748b'
+                    },
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { font-family: 'Cairo', sans-serif; background-color: #f8fafc; overflow-x: hidden; }
+        
+        /* Material Icons Setup */
+        .material-symbols-rounded {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* Animations */
+        .fade-in { animation: fadeIn 0.4s ease-out forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .splash-anim { animation: splashPulse 2s infinite; }
+        @keyframes splashPulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+
+        /* Hide elements initially */
+        .hidden-app { display: none !important; }
+
+        /* Timetable Grid */
+        .timetable-grid { display: grid; grid-template-columns: 80px repeat(6, minmax(100px, 1fr)); gap: 4px; overflow-x: auto;}
+        @media (max-width: 768px) {
+            .timetable-grid { grid-template-columns: 70px repeat(6, minmax(90px, 1fr)); }
+        }
+
+        /* Chat bubbles */
+        .chat-bubble-me { background: #1e3a8a; color: white; border-radius: 16px 16px 0 16px; }
+        .chat-bubble-other { background: #ffffff; color: #0f172a; border-radius: 16px 16px 16px 0; border: 1px solid #e2e8f0; }
+
+        /* Loading Spinner */
+        .spinner {
+            border: 3px solid rgba(30, 58, 138, 0.1);
+            border-left-color: #1e3a8a;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        
+        /* Glass Effect */
+        .glass { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,0.3); }
+    </style>
+</head>
+<body class="text-textMain antialiased h-screen flex flex-col">
+
+    <!-- Splash Screen -->
+    <div id="splashScreen" class="fixed inset-0 bg-primary z-50 flex flex-col items-center justify-center text-white transition-opacity duration-500">
+        <span class="material-symbols-rounded text-7xl mb-4 splash-anim">school</span>
+        <h1 class="text-4xl font-bold mb-2">مدرسة الفاروق عمر</h1>
+        <div class="mt-8 spinner border-white border-l-transparent w-10 h-10 border-4"></div>
+    </div>
+
+    <!-- Auth / Registration Screen -->
+    <div id="authScreen" class="hidden-app fixed inset-0 bg-background z-40 overflow-y-auto pb-10">
+        <div class="max-w-md mx-auto mt-12 p-6">
+            <div class="text-center mb-10 fade-in">
+                <div class="bg-primary text-white w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg">
+                    <span class="material-symbols-rounded text-4xl">school</span>
+                </div>
+                <h2 class="text-3xl font-bold text-primary">مدرسة الفاروق عمر</h2>
+            </div>
+
+            <!-- Role Selection -->
+            <div id="roleSelection" class="space-y-4 fade-in">
+                <h3 class="text-xl font-semibold text-center mb-6">مرحباً بك، الرجاء اختيار نوع الحساب</h3>
+                <button onclick="showAuthForm('student')" class="w-full bg-white border-2 border-primary text-primary hover:bg-primary hover:text-white transition-colors p-4 rounded-xl flex items-center justify-between group shadow-sm">
+                    <span class="text-lg font-bold">تسجيل كطالب</span>
+                    <span class="material-symbols-rounded text-3xl group-hover:scale-110 transition-transform">menu_book</span>
+                </button>
+                <button onclick="showAuthForm('teacher')" class="w-full bg-white border-2 border-secondary text-secondary hover:bg-secondary hover:text-white transition-colors p-4 rounded-xl flex items-center justify-between group shadow-sm">
+                    <span class="text-lg font-bold">تسجيل كمدرس</span>
+                    <span class="material-symbols-rounded text-3xl group-hover:scale-110 transition-transform">person_apron</span>
+                </button>
+            </div>
+
+            <!-- Student Form -->
+            <div id="studentForm" class="hidden-app fade-in bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                <button onclick="showRoleSelection()" class="text-textMuted hover:text-primary mb-4 flex items-center gap-1">
+                    <span class="material-symbols-rounded text-sm">arrow_forward</span> رجوع
+                </button>
+                <h3 class="text-xl font-bold text-primary mb-6 flex items-center gap-2">
+                    <span class="material-symbols-rounded">menu_book</span> حساب طالب
+                </h3>
+                <form onsubmit="registerStudent(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">الاسم الثلاثي</label>
+                        <input type="text" id="stuName" required class="w-full bg-slate-50 border border-slate-200 p-3 rounded-lg focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">الصف</label>
+                        <select id="stuGrade" required onchange="updateClassOptions('stuClass', this.value)" class="w-full bg-slate-50 border border-slate-200 p-3 rounded-lg focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all">
+                            <option value="" disabled selected>اختر الصف</option>
+                            <option value="الأول الإعدادي">الأول الإعدادي</option>
+                            <option value="الثاني الإعدادي">الثاني الإعدادي</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">الفصل</label>
+                        <select id="stuClass" required class="w-full bg-slate-50 border border-slate-200 p-3 rounded-lg focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all">
+                            <option value="" disabled selected>اختر الصف أولاً</option>
+                        </select>
+                    </div>
+                    <button type="submit" id="btnRegStudent" class="w-full bg-primary text-white font-bold p-3 rounded-lg mt-6 hover:bg-blue-900 transition-colors flex justify-center items-center gap-2">
+                        <span>إنشاء الحساب</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Teacher Form -->
+            <div id="teacherForm" class="hidden-app fade-in bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                <button onclick="showRoleSelection()" class="text-textMuted hover:text-primary mb-4 flex items-center gap-1">
+                    <span class="material-symbols-rounded text-sm">arrow_forward</span> رجوع
+                </button>
+                <h3 class="text-xl font-bold text-secondary mb-6 flex items-center gap-2">
+                    <span class="material-symbols-rounded">person_apron</span> حساب مدرس
+                </h3>
+                <form onsubmit="registerTeacher(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">الاسم الثلاثي</label>
+                        <input type="text" id="tchName" required class="w-full bg-slate-50 border border-slate-200 p-3 rounded-lg focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary transition-all">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">المادة</label>
+                        <input type="text" id="tchSubject" required class="w-full bg-slate-50 border border-slate-200 p-3 rounded-lg focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary transition-all" placeholder="مثال: لغة عربية">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">الفصول التي تدرس لها (يمكن اختيار أكثر من فصل)</label>
+                        <div id="tchClassesContainer" class="grid grid-cols-3 gap-2 max-h-40 overflow-y-auto p-2 bg-slate-50 border border-slate-200 rounded-lg text-sm">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">كلمة المرور السرية للمدرسين</label>
+                        <input type="password" id="tchSecret" required class="w-full bg-slate-50 border border-slate-200 p-3 rounded-lg focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary transition-all">
+                    </div>
+                    <button type="submit" id="btnRegTeacher" class="w-full bg-secondary text-white font-bold p-3 rounded-lg mt-6 hover:bg-green-800 transition-colors flex justify-center items-center gap-2">
+                        <span>التحقق وإنشاء الحساب</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application UI -->
+    <div id="mainApp" class="hidden-app flex-1 flex flex-col h-full bg-background relative overflow-hidden">
+        
+        <!-- Header -->
+        <header class="glass fixed top-0 w-full z-30 px-4 py-3 flex justify-between items-center shadow-sm">
+            <div class="flex items-center gap-3">
+                <div class="bg-primary text-white w-10 h-10 rounded-full flex items-center justify-center">
+                    <span class="material-symbols-rounded">school</span>
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold text-primary leading-tight">مدرسة الفاروق عمر</h1>
+                    <p id="headerUserName" class="text-xs text-textMuted truncate max-w-[150px]"></p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="showNotifications()" class="p-2 rounded-full hover:bg-slate-100 relative text-textMuted transition-colors">
+                    <span class="material-symbols-rounded">notifications</span>
+                    <span id="notifBadge" class="hidden-app absolute top-1 right-1 w-2.5 h-2.5 bg-red-500 rounded-full"></span>
+                </button>
+                <button onclick="logout()" class="p-2 rounded-full hover:bg-red-50 text-red-500 transition-colors">
+                    <span class="material-symbols-rounded">logout</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 mt-16 mb-16 overflow-y-auto p-4 scroll-smooth" id="mainContent">
+            
+            <!-- Home Section -->
+            <section id="sec-home" class="fade-in space-y-6 max-w-5xl mx-auto">
+                <div class="bg-gradient-to-r from-primary to-blue-800 rounded-2xl p-6 text-white shadow-md relative overflow-hidden">
+                    <div class="relative z-10">
+                        <h2 class="text-2xl font-bold mb-2" id="welcomeText">مرحباً بك</h2>
+                        <p class="opacity-90" id="welcomeSubText">نتمنى لك يوماً دراسياً موفقاً.</p>
+                    </div>
+                    <span class="material-symbols-rounded absolute -left-4 -bottom-4 text-9xl opacity-10">school</span>
+                </div>
+
+                <div id="quickStats" class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <!-- Dynamic content -->
+                </div>
+
+                <!-- Global Search -->
+                <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 flex items-center gap-3">
+                    <span class="material-symbols-rounded text-textMuted">search</span>
+                    <input type="text" placeholder="بحث سريع..." class="flex-1 bg-transparent outline-none text-sm">
+                </div>
+            </section>
+
+            <!-- Timetable Section -->
+            <section id="sec-timetable" class="hidden-app fade-in max-w-6xl mx-auto">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-xl font-bold text-primary flex items-center gap-2">
+                        <span class="material-symbols-rounded">calendar_month</span> الجداول الدراسية
+                    </h2>
+                    <div id="classSelectorContainer" class="hidden-app">
+                        <select id="ttClassSelector" onchange="loadTimetable(this.value)" class="bg-white border border-slate-200 p-2 rounded-lg text-sm outline-none focus:border-primary">
+                            <!-- Populated by JS -->
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden relative">
+                    <div id="timetableLoading" class="absolute inset-0 bg-white/80 z-10 flex items-center justify-center">
+                        <div class="spinner"></div>
+                    </div>
+                    <div class="p-2 timetable-grid bg-slate-50 text-xs md:text-sm font-bold text-center border-b border-slate-200">
+                        <div class="p-2 text-textMuted">اليوم / الحصة</div>
+                        <div class="p-2">الأولى</div><div class="p-2">الثانية</div><div class="p-2">الثالثة</div>
+                        <div class="p-2">الرابعة</div><div class="p-2">الخامسة</div><div class="p-2">السادسة</div>
+                    </div>
+                    <div id="timetableBody" class="timetable-grid text-sm text-center">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Grades Section -->
+            <section id="sec-grades" class="hidden-app fade-in max-w-5xl mx-auto">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-xl font-bold text-primary flex items-center gap-2">
+                        <span class="material-symbols-rounded">workspace_premium</span> الدرجات
+                    </h2>
+                    <button id="btnAddGrade" onclick="openGradeModal()" class="hidden-app bg-primary text-white px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-1 shadow-sm hover:bg-blue-800">
+                        <span class="material-symbols-rounded text-sm">add</span> إضافة درجة
+                    </button>
+                </div>
+
+                <!-- Teacher Grade Filters -->
+                <div id="teacherGradeFilters" class="hidden-app bg-white p-4 rounded-xl shadow-sm border border-slate-100 mb-6 grid grid-cols-2 gap-4">
+                    <select id="filterGradeClass" onchange="loadGrades()" class="bg-slate-50 border border-slate-200 p-2 rounded-lg outline-none text-sm"></select>
+                    <select id="filterGradeCategory" onchange="loadGrades()" class="bg-slate-50 border border-slate-200 p-2 rounded-lg outline-none text-sm">
+                        <option value="الكل">جميع التقييمات</option>
+                        <option value="الشهر الأول">الشهر الأول</option>
+                        <option value="الشهر الثاني">الشهر الثاني</option>
+                        <option value="نصف العام">نصف العام</option>
+                        <option value="العملي">العملي</option>
+                        <option value="الشفوي">الشفوي</option>
+                        <option value="النهائي">النهائي</option>
+                    </select>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-right text-sm">
+                            <thead class="bg-slate-50 text-textMuted border-b border-slate-200">
+                                <tr>
+                                    <th class="p-4 font-semibold">الطالب</th>
+                                    <th class="p-4 font-semibold">المادة</th>
+                                    <th class="p-4 font-semibold">التقييم</th>
+                                    <th class="p-4 font-semibold">الدرجة</th>
+                                    <th class="p-4 font-semibold">التقدير</th>
+                                    <th id="gradeActionHeader" class="p-4 font-semibold hidden-app">إجراء</th>
+                                </tr>
+                            </thead>
+                            <tbody id="gradesTableBody" class="divide-y divide-slate-100">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Chats Section -->
+            <section id="sec-chats" class="hidden-app fade-in h-full flex flex-col max-w-5xl mx-auto">
+                <div class="flex gap-2 mb-4 bg-white p-1 rounded-xl shadow-sm border border-slate-100">
+                    <button id="tabClassChats" onclick="switchChatTab('class')" class="flex-1 py-2 text-sm font-bold rounded-lg bg-primary text-white transition-colors">شات الفصول</button>
+                    <button id="tabTeacherChats" onclick="switchChatTab('teacher')" class="hidden-app flex-1 py-2 text-sm font-bold rounded-lg text-textMuted hover:bg-slate-50 transition-colors">شات المدرسين</button>
+                </div>
+
+                <div class="flex-1 flex flex-col md:flex-row gap-4 h-full min-h-[500px]">
+                    <!-- Chat List -->
+                    <div class="w-full md:w-1/3 bg-white rounded-xl shadow-sm border border-slate-100 overflow-y-auto flex flex-col" id="chatRoomsList">
+                        <!-- Populated by JS -->
+                    </div>
+
+                    <!-- Chat Area -->
+                    <div class="w-full md:w-2/3 bg-white rounded-xl shadow-sm border border-slate-100 flex flex-col relative hidden-app" id="chatArea">
+                        <!-- Chat Header -->
+                        <div class="p-4 border-b border-slate-100 flex justify-between items-center bg-slate-50 rounded-t-xl">
+                            <div class="flex items-center gap-3">
+                                <button onclick="closeChatArea()" class="md:hidden text-textMuted"><span class="material-symbols-rounded">arrow_forward</span></button>
+                                <div class="bg-primary/10 text-primary w-10 h-10 rounded-full flex items-center justify-center">
+                                    <span class="material-symbols-rounded" id="chatHeaderIcon">groups</span>
+                                </div>
+                                <h3 class="font-bold text-textMain" id="chatHeaderTitle">اختر محادثة</h3>
+                            </div>
+                        </div>
+
+                        <!-- Messages -->
+                        <div id="messagesContainer" class="flex-1 p-4 overflow-y-auto space-y-4 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0IiBoZWlnaHQ9IjQiPgo8cmVjdCB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZmIiAvPgo8cmVjdCB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjZTJlNThmIiAvPgo8L3N2Zz4=')]">
+                            <!-- Populated by JS -->
+                        </div>
+
+                        <!-- Input -->
+                        <div class="p-3 border-t border-slate-100 bg-white rounded-b-xl">
+                            <form onsubmit="sendMessage(event)" class="flex items-center gap-2 relative">
+                                <button type="button" onclick="document.getElementById('fileInput').click()" class="p-2 text-textMuted hover:bg-slate-100 rounded-full transition-colors flex-shrink-0">
+                                    <span class="material-symbols-rounded">attach_file</span>
+                                </button>
+                                <input type="file" id="fileInput" class="hidden" onchange="handleFileUpload(event)">
+                                <input type="text" id="msgInput" placeholder="اكتب رسالة..." required class="flex-1 bg-slate-50 border border-slate-200 rounded-full py-2 px-4 outline-none focus:border-primary text-sm">
+                                <button type="submit" class="p-2 bg-primary text-white rounded-full hover:bg-blue-800 transition-colors flex-shrink-0 flex items-center justify-center transform rtl:-scale-x-100">
+                                    <span class="material-symbols-rounded">send</span>
+                                </button>
+                            </form>
+                            <div id="uploadProgress" class="hidden-app text-xs text-primary mt-1 text-center font-bold">جاري الرفع...</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Bottom Navigation (Mobile) -->
+        <nav class="md:hidden glass fixed bottom-0 w-full z-30 pb-safe border-t border-slate-200 shadow-[0_-2px_10px_rgba(0,0,0,0.05)]">
+            <div class="flex justify-around items-center p-2" id="bottomNavItems">
+                <!-- Dynamically populated based on role -->
+            </div>
+        </nav>
+
+        <!-- Side Navigation (Desktop) -->
+        <nav class="hidden md:flex flex-col fixed right-0 top-16 bottom-0 w-64 bg-white border-l border-slate-100 shadow-sm p-4 z-20 transition-transform transform translate-x-0">
+             <div class="space-y-2 mt-4" id="sideNavItems">
+                <!-- Dynamically populated based on role -->
+            </div>
+        </nav>
+        
+        <!-- Push Main content on desktop -->
+        <style>
+            @media (min-width: 768px) {
+                #mainContent { margin-right: 16rem; margin-bottom: 0;}
+            }
+        </style>
+    </div>
+
+    <!-- Modals -->
+    <!-- Edit Timetable Modal -->
+    <div id="modalTimetable" class="hidden-app fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4 fade-in">
+        <div class="bg-white rounded-2xl w-full max-w-sm overflow-hidden shadow-xl">
+            <div class="bg-primary p-4 text-white flex justify-between items-center">
+                <h3 class="font-bold">تعديل الحصة</h3>
+                <button onclick="closeModal('modalTimetable')" class="text-white/80 hover:text-white"><span class="material-symbols-rounded">close</span></button>
+            </div>
+            <div class="p-5 space-y-4">
+                <p id="ttEditInfo" class="text-sm font-bold text-center bg-slate-50 p-2 rounded text-primary mb-4"></p>
+                <div>
+                    <label class="block text-sm font-semibold mb-1">المادة</label>
+                    <input type="text" id="ttEditSubject" class="w-full border border-slate-200 p-2 rounded-lg outline-none focus:border-primary text-sm">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold mb-1">اسم المدرس</label>
+                    <input type="text" id="ttEditTeacher" class="w-full border border-slate-200 p-2 rounded-lg outline-none focus:border-primary text-sm">
+                </div>
+                <button onclick="saveTimetableCell()" class="w-full bg-primary text-white font-bold p-2 rounded-lg hover:bg-blue-800 transition-colors">حفظ التعديل</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Grade Modal -->
+    <div id="modalGrade" class="hidden-app fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4 fade-in">
+         <div class="bg-white rounded-2xl w-full max-w-sm overflow-hidden shadow-xl">
+            <div class="bg-primary p-4 text-white flex justify-between items-center">
+                <h3 class="font-bold">إضافة / تعديل درجة</h3>
+                <button onclick="closeModal('modalGrade')" class="text-white/80 hover:text-white"><span class="material-symbols-rounded">close</span></button>
+            </div>
+            <form onsubmit="saveGrade(event)" class="p-5 space-y-4">
+                <div>
+                    <label class="block text-sm font-semibold mb-1">الفصل</label>
+                    <select id="mgClass" required onchange="loadStudentsForGradeModal(this.value)" class="w-full border border-slate-200 p-2 rounded-lg outline-none focus:border-primary text-sm"></select>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold mb-1">الطالب</label>
+                    <select id="mgStudent" required class="w-full border border-slate-200 p-2 rounded-lg outline-none focus:border-primary text-sm"></select>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold mb-1">التقييم</label>
+                    <select id="mgCategory" required class="w-full border border-slate-200 p-2 rounded-lg outline-none focus:border-primary text-sm">
+                        <option value="الشهر الأول">الشهر الأول</option>
+                        <option value="الشهر الثاني">الشهر الثاني</option>
+                        <option value="نصف العام">نصف العام</option>
+                        <option value="العملي">العملي</option>
+                        <option value="الشفوي">الشفوي</option>
+                        <option value="النهائي">النهائي</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold mb-1">الدرجة (من 100)</label>
+                    <input type="number" id="mgScore" required min="0" max="100" class="w-full border border-slate-200 p-2 rounded-lg outline-none focus:border-primary text-sm">
+                </div>
+                <button type="submit" class="w-full bg-primary text-white font-bold p-2 rounded-lg hover:bg-blue-800 transition-colors">حفظ الدرجة</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="fixed top-20 left-1/2 transform -translate-x-1/2 bg-slate-800 text-white px-4 py-2 rounded-full shadow-lg z-50 transition-all duration-300 opacity-0 translate-y-[-20px] pointer-events-none text-sm font-bold flex items-center gap-2">
+        <span class="material-symbols-rounded text-green-400 text-lg">check_circle</span>
+        <span id="toastMsg">تم بنجاح</span>
+    </div>
+
+    <!-- Firebase & App Logic -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, onAuthStateChanged, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, doc, setDoc, getDoc, getDocs, onSnapshot, query, where, orderBy, serverTimestamp, deleteDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Environment Variables Handling
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {
+            // Mock config for syntax validity outside canvas if needed, will fail without real backend
+            apiKey: "dummy", authDomain: "dummy", projectId: "dummy"
+        };
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        // Global State
+        let currentUser = null;
+        let userData = null; // Data from Firestore
+        let currentChatRoom = null;
+        let unsubscribes = [];
+        
+        // --- Security Simulation ---
+        // Hash function to avoid plaintext password in JS memory for teachers
+        async function sha256(message) {
+            const msgBuffer = new TextEncoder().encode(message);
+            const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+        // "mudaris2026" hashed -> simulates backend verification
+        const TEACHER_SECRET_HASH = "80fbd6a6b5a3297a731d27f8a7cfeb631a38cd101c59c5d0db2463e8a4a50b73";
+
+        // Constants & Utilities
+        const DAYS = ['السبت', 'الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس'];
+        const PERIODS = [1, 2, 3, 4, 5, 6];
+        const ALL_CLASSES = generateClassesList();
+        
+        // Strict Path Generator Rule 1
+        const getColPath = (colName) => collection(db, 'artifacts', appId, 'public', 'data', colName);
+        const getDocPath = (colName, docId) => doc(db, 'artifacts', appId, 'public', 'data', colName, docId);
+
+        function generateClassesList() {
+            let list = [];
+            for (let i = 1; i <= 13; i++) list.push(`1/${i}`);
+            for (let i = 1; i <= 13; i++) list.push(`2/${i}`);
+            return list;
+        }
+
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const icon = toast.querySelector('span');
+            document.getElementById('toastMsg').textContent = message;
+            
+            icon.textContent = type === 'success' ? 'check_circle' : (type === 'error' ? 'error' : 'info');
+            icon.className = `material-symbols-rounded text-lg ${type === 'success' ? 'text-green-400' : (type === 'error' ? 'text-red-400' : 'text-blue-400')}`;
+            
+            toast.classList.remove('opacity-0', 'translate-y-[-20px]');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-[-20px]');
+            }, 3000);
+        }
+
+        // --- Initialization & Auth (Rule 3) ---
+        window.onload = async () => {
+            // Setup UI first
+            populateClassSelects();
+            
+            setTimeout(() => {
+                document.getElementById('splashScreen').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('splashScreen').classList.add('hidden-app');
+                    initAuth();
+                }, 500);
+            }, 2000);
+        };
+
+        async function initAuth() {
+            try {
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token); // Assumed imported if exist
+                } else {
+                    await signInAnonymously(auth);
+                }
+            } catch (e) {
+                console.error("Auth init failed", e);
+                showToast('خطأ في الاتصال بالسيرفر', 'error');
+            }
+        }
+
+        onAuthStateChanged(auth, async (user) => {
+            currentUser = user;
+            if (user) {
+                // Check if user data exists in Firestore
+                const userDoc = await getDoc(getDocPath('users', user.uid));
+                if (userDoc.exists()) {
+                    userData = userDoc.data();
+                    launchMainApp();
+                } else {
+                    // Show Registration UI
+                    document.getElementById('authScreen').classList.remove('hidden-app');
+                    document.getElementById('mainApp').classList.add('hidden-app');
+                }
+            }
+        });
+
+        // --- UI Interactions (Global functions on window) ---
+        window.showRoleSelection = () => {
+            document.getElementById('roleSelection').classList.remove('hidden-app');
+            document.getElementById('studentForm').classList.add('hidden-app');
+            document.getElementById('teacherForm').classList.add('hidden-app');
+        };
+
+        window.showAuthForm = (role) => {
+            document.getElementById('roleSelection').classList.add('hidden-app');
+            if (role === 'student') document.getElementById('studentForm').classList.remove('hidden-app');
+            else document.getElementById('teacherForm').classList.remove('hidden-app');
+        };
+
+        window.updateClassOptions = (selectId, grade) => {
+            const select = document.getElementById(selectId);
+            select.innerHTML = '<option value="" disabled selected>اختر الفصل</option>';
+            const prefix = grade === 'الأول الإعدادي' ? '1' : '2';
+            for (let i = 1; i <= 13; i++) {
+                select.innerHTML += `<option value="${prefix}/${i}">${prefix}/${i}</option>`;
+            }
+        };
+
+        function populateClassSelects() {
+            // Populate teacher multiselect
+            const container = document.getElementById('tchClassesContainer');
+            ALL_CLASSES.forEach(c => {
+                container.innerHTML += `
+                    <label class="flex items-center gap-1 cursor-pointer hover:bg-slate-100 p-1 rounded">
+                        <input type="checkbox" value="${c}" class="tch-class-cb rounded text-secondary focus:ring-secondary">
+                        <span dir="ltr">${c}</span>
+                    </label>
+                `;
+            });
+        }
+
+        // --- Registration Logic ---
+        window.registerStudent = async (e) => {
+            e.preventDefault();
+            if(!currentUser) return;
+            const name = document.getElementById('stuName').value;
+            const grade = document.getElementById('stuGrade').value;
+            const className = document.getElementById('stuClass').value;
+            
+            const data = { role: 'student', name, grade, class: className, uid: currentUser.uid };
+            await setDoc(getDocPath('users', currentUser.uid), data);
+            userData = data;
+            document.getElementById('authScreen').classList.add('hidden-app');
+            launchMainApp();
+        };
+
+        window.registerTeacher = async (e) => {
+            e.preventDefault();
+            if(!currentUser) return;
+            const secret = document.getElementById('tchSecret').value;
+            const hash = await sha256(secret);
+            
+            if (hash !== TEACHER_SECRET_HASH) {
+                showToast('كلمة المرور السرية خاطئة، التسجيل مرفوض.', 'error');
+                return;
+            }
+
+            const name = document.getElementById('tchName').value;
+            const subject = document.getElementById('tchSubject').value;
+            const selectedClasses = Array.from(document.querySelectorAll('.tch-class-cb:checked')).map(cb => cb.value);
+
+            if(selectedClasses.length === 0) {
+                 showToast('يجب اختيار فصل واحد على الأقل', 'error');
+                 return;
+            }
+
+            const data = { role: 'teacher', name, subject, classes: selectedClasses, uid: currentUser.uid };
+            await setDoc(getDocPath('users', currentUser.uid), data);
+            userData = data;
+            document.getElementById('authScreen').classList.add('hidden-app');
+            launchMainApp();
+        };
+
+        window.logout = async () => {
+            // Since it's anonymous, we can just clear memory and reload, or delete doc if strict
+            userData = null;
+            unsubscribes.forEach(unsub => unsub());
+            window.location.reload();
+        };
+
+        // --- Main App Logic ---
+        function launchMainApp() {
+            document.getElementById('mainApp').classList.remove('hidden-app');
+            document.getElementById('headerUserName').textContent = `${userData.name} (${userData.role === 'teacher' ? 'مدرس' : 'طالب'})`;
+            
+            buildNavigation();
+            showSection('home');
+            
+            // Initial data loads
+            if(userData.role === 'teacher') {
+                populateTeacherDropdowns();
+            }
+        }
+
+        function buildNavigation() {
+            const navItems = [
+                { id: 'home', icon: 'home', text: 'الرئيسية' },
+                { id: 'timetable', icon: 'calendar_month', text: userData.role === 'student' ? 'جدولي' : 'الجداول' },
+                { id: 'grades', icon: 'workspace_premium', text: userData.role === 'student' ? 'درجاتي' : 'الدرجات' },
+                { id: 'chats', icon: 'chat', text: 'المحادثات' }
+            ];
+
+            const bottomNav = document.getElementById('bottomNavItems');
+            const sideNav = document.getElementById('sideNavItems');
+            bottomNav.innerHTML = ''; sideNav.innerHTML = '';
+
+            navItems.forEach(item => {
+                const btnHTML = `
+                    <button onclick="showSection('${item.id}')" id="nav-${item.id}" class="nav-btn flex flex-col md:flex-row items-center gap-1 md:gap-3 p-2 md:p-3 w-full md:justify-start rounded-xl text-textMuted hover:bg-primary/10 hover:text-primary transition-colors">
+                        <span class="material-symbols-rounded text-2xl md:text-xl">${item.icon}</span>
+                        <span class="text-[10px] md:text-sm font-bold">${item.text}</span>
+                    </button>
+                `;
+                bottomNav.innerHTML += btnHTML;
+                sideNav.innerHTML += btnHTML;
+            });
+            updateNavUI('home');
+        }
+
+        window.showSection = (sectionId) => {
+            ['home', 'timetable', 'grades', 'chats'].forEach(id => {
+                document.getElementById(`sec-${id}`).classList.add('hidden-app');
+            });
+            document.getElementById(`sec-${sectionId}`).classList.remove('hidden-app');
+            updateNavUI(sectionId);
+
+            // Specific section initializations
+            if (sectionId === 'home') buildDashboard();
+            if (sectionId === 'timetable') initTimetableSection();
+            if (sectionId === 'grades') initGradesSection();
+            if (sectionId === 'chats') initChatsSection();
+        };
+
+        function updateNavUI(activeId) {
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('text-primary', 'bg-primary/10');
+                btn.classList.add('text-textMuted');
+                if (btn.id === `nav-${activeId}`) {
+                    btn.classList.remove('text-textMuted');
+                    btn.classList.add('text-primary', 'bg-primary/10');
+                }
+            });
+        }
+
+        function buildDashboard() {
+            const welcomeText = document.getElementById('welcomeText');
+            welcomeText.textContent = userData.role === 'teacher' ? `أهلاً بك، أ. ${userData.name}` : `أهلاً بك، ${userData.name}`;
+            
+            const stats = document.getElementById('quickStats');
+            if (userData.role === 'teacher') {
+                stats.innerHTML = `
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 text-center cursor-pointer hover:shadow-md transition-shadow" onclick="showSection('timetable')">
+                        <div class="text-primary mb-1"><span class="material-symbols-rounded text-3xl">calendar_month</span></div>
+                        <div class="font-bold text-sm">إدارة الجداول</div>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 text-center cursor-pointer hover:shadow-md transition-shadow" onclick="showSection('grades')">
+                        <div class="text-secondary mb-1"><span class="material-symbols-rounded text-3xl">workspace_premium</span></div>
+                        <div class="font-bold text-sm">رصد الدرجات</div>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 text-center cursor-pointer hover:shadow-md transition-shadow" onclick="showSection('chats')">
+                        <div class="text-blue-500 mb-1"><span class="material-symbols-rounded text-3xl">chat</span></div>
+                        <div class="font-bold text-sm">المحادثات</div>
+                    </div>
+                `;
+            } else {
+                 stats.innerHTML = `
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 text-center cursor-pointer hover:shadow-md transition-shadow" onclick="showSection('timetable')">
+                        <div class="text-primary mb-1"><span class="material-symbols-rounded text-3xl">calendar_month</span></div>
+                        <div class="font-bold text-sm">جدول الحصص</div>
+                        <div class="text-xs text-textMuted" dir="ltr">فصل ${userData.class}</div>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 text-center cursor-pointer hover:shadow-md transition-shadow" onclick="showSection('grades')">
+                        <div class="text-secondary mb-1"><span class="material-symbols-rounded text-3xl">workspace_premium</span></div>
+                        <div class="font-bold text-sm">درجاتي</div>
+                    </div>
+                `;
+            }
+        }
+
+        // --- Timetable Logic ---
+        function initTimetableSection() {
+            const selectorContainer = document.getElementById('classSelectorContainer');
+            const selector = document.getElementById('ttClassSelector');
+            
+            if (userData.role === 'teacher') {
+                selectorContainer.classList.remove('hidden-app');
+                selector.innerHTML = '';
+                userData.classes.forEach(c => {
+                    selector.innerHTML += `<option value="${c}">${c}</option>`;
+                });
+                window.loadTimetable(userData.classes[0]);
+            } else {
+                selectorContainer.classList.add('hidden-app');
+                window.loadTimetable(userData.class);
+            }
+        }
+
+        let currentTTUnsub = null;
+        window.loadTimetable = (className) => {
+            if(!currentUser) return;
+            document.getElementById('timetableLoading').classList.remove('hidden-app');
+            const tbody = document.getElementById('timetableBody');
+            tbody.innerHTML = '';
+
+            // Render empty grid layout first
+            DAYS.forEach(day => {
+                let rowHTML = `<div class="p-2 border-b border-r border-slate-200 bg-slate-50 flex items-center justify-center font-bold text-primary text-xs md:text-sm">${day}</div>`;
+                PERIODS.forEach(period => {
+                    const cellId = `tt_${className.replace('/','_')}_${day}_${period}`;
+                    rowHTML += `
+                        <div id="${cellId}" class="p-1 md:p-2 border-b border-slate-200 bg-white relative group min-h-[60px] flex flex-col items-center justify-center text-center cursor-pointer hover:bg-blue-50 transition-colors"
+                             ${userData.role === 'teacher' ? `onclick="openTimetableModal('${className}', '${day}', ${period})"` : ''}>
+                             <span class="text-[10px] md:text-xs text-textMuted italic">فارغ</span>
+                             ${userData.role === 'teacher' ? `<span class="hidden md:group-hover:block absolute top-1 right-1 material-symbols-rounded text-[14px] text-primary">edit</span>` : ''}
+                        </div>
+                    `;
+                });
+                tbody.innerHTML += rowHTML;
+            });
+
+            // Listen to Firestore
+            if (currentTTUnsub) currentTTUnsub();
+            
+            const q = query(getColPath('timetables'));
+            currentTTUnsub = onSnapshot(q, (snapshot) => {
+                document.getElementById('timetableLoading').classList.add('hidden-app');
+                
+                // Clear all first (visually) - simple implementation
+                document.querySelectorAll('[id^="tt_"]').forEach(el => {
+                    if(!el.innerHTML.includes('فارغ')) {
+                        const hasEdit = el.innerHTML.includes('edit');
+                        el.innerHTML = `<span class="text-[10px] md:text-xs text-textMuted italic">فارغ</span>${hasEdit ? `<span class="hidden md:group-hover:block absolute top-1 right-1 material-symbols-rounded text-[14px] text-primary">edit</span>` : ''}`;
+                    }
+                });
+
+                snapshot.docs.forEach(doc => {
+                    const data = doc.data();
+                    if (data.class === className) {
+                        const cellId = `tt_${className.replace('/','_')}_${data.day}_${data.period}`;
+                        const cell = document.getElementById(cellId);
+                        if (cell) {
+                            cell.innerHTML = `
+                                <span class="font-bold text-xs md:text-sm text-textMain">${data.subject}</span>
+                                <span class="text-[9px] md:text-xs text-textMuted line-clamp-1">${data.teacher}</span>
+                                ${userData.role === 'teacher' ? `<span class="hidden md:group-hover:block absolute top-1 right-1 material-symbols-rounded text-[14px] text-primary">edit</span>` : ''}
+                            `;
+                            cell.classList.remove('bg-white');
+                            cell.classList.add('bg-blue-50/50');
+                        }
+                    }
+                });
+            }, (error) => {
+                console.error("Timetable sync error", error);
+                document.getElementById('timetableLoading').classList.add('hidden-app');
+            });
+            unsubscribes.push(currentTTUnsub);
+        };
+
+        let activeEditingCell = null;
+        window.openTimetableModal = (className, day, period) => {
+            activeEditingCell = { className, day, period };
+            document.getElementById('ttEditInfo').textContent = `تعديل جدول: ${className} - ${day} (الحصة ${period})`;
+            document.getElementById('ttEditSubject').value = '';
+            document.getElementById('ttEditTeacher').value = userData.name;
+            document.getElementById('modalTimetable').classList.remove('hidden-app');
+        };
+
+        window.closeModal = (id) => document.getElementById(id).classList.add('hidden-app');
+
+        window.saveTimetableCell = async () => {
+            if(!activeEditingCell || !currentUser) return;
+            const subject = document.getElementById('ttEditSubject').value;
+            const teacher = document.getElementById('ttEditTeacher').value;
+            const { className, day, period } = activeEditingCell;
+            
+            const docId = `tt_${className.replace('/','_')}_${day}_${period}`;
+            
+            if (subject.trim() === '') {
+                await deleteDoc(getDocPath('timetables', docId));
+            } else {
+                await setDoc(getDocPath('timetables', docId), {
+                    class: className, day, period, subject, teacher, updatedBy: currentUser.uid
+                });
+            }
+            
+            closeModal('modalTimetable');
+            showToast('تم تحديث الجدول بنجاح');
+        };
+
+        // --- Grades Logic ---
+        function populateTeacherDropdowns() {
+            const classFilters = [document.getElementById('filterGradeClass'), document.getElementById('mgClass')];
+            classFilters.forEach(el => {
+                if(!el) return;
+                el.innerHTML = '';
+                userData.classes.forEach(c => el.innerHTML += `<option value="${c}">${c}</option>`);
+            });
+            if (userData.classes.length > 0) {
+                 window.loadStudentsForGradeModal(userData.classes[0]);
+            }
+        }
+
+        function initGradesSection() {
+            if (userData.role === 'teacher') {
+                document.getElementById('btnAddGrade').classList.remove('hidden-app');
+                document.getElementById('teacherGradeFilters').classList.remove('hidden-app');
+                document.getElementById('gradeActionHeader').classList.remove('hidden-app');
+            } else {
+                document.getElementById('btnAddGrade').classList.add('hidden-app');
+                document.getElementById('teacherGradeFilters').classList.add('hidden-app');
+                document.getElementById('gradeActionHeader').classList.add('hidden-app');
+            }
+            window.loadGrades();
+        }
+
+        window.loadStudentsForGradeModal = async (className) => {
+            const select = document.getElementById('mgStudent');
+            select.innerHTML = '<option value="">جاري التحميل...</option>';
+            
+            const q = query(getColPath('users'), where('role', '==', 'student'), where('class', '==', className));
+            try {
+                const snapshot = await getDocs(q);
+                select.innerHTML = '';
+                if(snapshot.empty) select.innerHTML = '<option value="" disabled>لا يوجد طلاب</option>';
+                snapshot.forEach(doc => {
+                    select.innerHTML += `<option value="${doc.id}">${doc.data().name}</option>`;
+                });
+            } catch (e) {
+                 select.innerHTML = '<option value="" disabled>خطأ في التحميل</option>';
+            }
+        };
+
+        window.openGradeModal = () => document.getElementById('modalGrade').classList.remove('hidden-app');
+
+        function getGradeEvaluation(score) {
+            if (score >= 90) return { text: 'ممتاز', color: 'text-green-600 bg-green-50' };
+            if (score >= 80) return { text: 'جيد جدًا', color: 'text-blue-600 bg-blue-50' };
+            if (score >= 70) return { text: 'جيد', color: 'text-cyan-600 bg-cyan-50' };
+            if (score >= 50) return { text: 'مقبول', color: 'text-yellow-600 bg-yellow-50' };
+            if (score >= 35) return { text: 'ضعيف', color: 'text-orange-600 bg-orange-50' };
+            return { text: 'ضعيف جدًا', color: 'text-red-600 bg-red-50' };
+        }
+
+        window.saveGrade = async (e) => {
+            e.preventDefault();
+            if(!currentUser) return;
+            const sId = document.getElementById('mgStudent').value;
+            const sName = document.getElementById('mgStudent').options[document.getElementById('mgStudent').selectedIndex].text;
+            const category = document.getElementById('mgCategory').value;
+            const score = parseInt(document.getElementById('mgScore').value);
+            const className = document.getElementById('mgClass').value;
+            
+            const gradeDocId = `${sId}_${userData.subject}_${category}`;
+            
+            await setDoc(getDocPath('grades', gradeDocId), {
+                studentId: sId, studentName: sName, class: className,
+                subject: userData.subject, category, score,
+                teacherId: currentUser.uid, timestamp: serverTimestamp()
+            });
+            
+            closeModal('modalGrade');
+            showToast('تم حفظ الدرجة');
+        };
+
+        let currentGradesUnsub = null;
+        window.loadGrades = () => {
+            if(!currentUser) return;
+            const tbody = document.getElementById('gradesTableBody');
+            tbody.innerHTML = '<tr><td colspan="6" class="p-4 text-center"><div class="spinner mx-auto"></div></td></tr>';
+
+            if (currentGradesUnsub) currentGradesUnsub();
+
+            let q;
+            if (userData.role === 'teacher') {
+                const selectedClass = document.getElementById('filterGradeClass').value;
+                const selectedCat = document.getElementById('filterGradeCategory').value;
+                if(selectedCat === 'الكل') {
+                    // Note: Firestore emulator/canvas env might fail complex queries. Kept simple.
+                    q = query(getColPath('grades')); // Fetch all, filter in JS for safety in canvas
+                } else {
+                     q = query(getColPath('grades'));
+                }
+            } else {
+                q = query(getColPath('grades')); // Will filter by studentId in JS
+            }
+
+            currentGradesUnsub = onSnapshot(q, (snapshot) => {
+                tbody.innerHTML = '';
+                let hasData = false;
+                
+                snapshot.docs.forEach(doc => {
+                    const data = doc.data();
+                    let show = false;
+
+                    if (userData.role === 'teacher') {
+                         const filterClass = document.getElementById('filterGradeClass').value;
+                         const filterCat = document.getElementById('filterGradeCategory').value;
+                         if (data.class === filterClass && data.subject === userData.subject && (filterCat === 'الكل' || data.category === filterCat)) show = true;
+                    } else {
+                         if (data.studentId === currentUser.uid) show = true;
+                    }
+
+                    if (show) {
+                        hasData = true;
+                        const evalData = getGradeEvaluation(data.score);
+                        tbody.innerHTML += `
+                            <tr class="hover:bg-slate-50 transition-colors">
+                                <td class="p-4 font-semibold">${data.studentName}</td>
+                                <td class="p-4 text-textMuted">${data.subject}</td>
+                                <td class="p-4"><span class="bg-slate-100 text-slate-700 px-2 py-1 rounded text-xs">${data.category}</span></td>
+                                <td class="p-4 font-bold ${data.score < 50 ? 'text-red-500' : 'text-primary'}">${data.score}</td>
+                                <td class="p-4"><span class="${evalData.color} px-2 py-1 rounded text-xs font-bold">${evalData.text}</span></td>
+                                ${userData.role === 'teacher' ? `
+                                <td class="p-4">
+                                    <button onclick="deleteGrade('${doc.id}')" class="text-red-400 hover:text-red-600"><span class="material-symbols-rounded text-sm">delete</span></button>
+                                </td>` : ''}
+                            </tr>
+                        `;
+                    }
+                });
+
+                if (!hasData) tbody.innerHTML = '<tr><td colspan="6" class="p-8 text-center text-textMuted">لا توجد درجات مسجلة</td></tr>';
+            }, (err) => console.error(err));
+            unsubscribes.push(currentGradesUnsub);
+        };
+
+        window.deleteGrade = async (docId) => {
+            if(confirm('هل أنت متأكد من حذف هذه الدرجة؟')) {
+                await deleteDoc(getDocPath('grades', docId));
+                showToast('تم الحذف');
+            }
+        };
+
+        // --- Chat Logic ---
+        function initChatsSection() {
+            if (userData.role === 'teacher') {
+                document.getElementById('tabTeacherChats').classList.remove('hidden-app');
+                window.switchChatTab('class'); // default
+            } else {
+                document.getElementById('tabTeacherChats').classList.add('hidden-app');
+                // Student only sees their class chat
+                renderChatRoomsList([{ id: `class_${userData.class.replace('/','_')}`, name: `شات فصل ${userData.class}`, icon: 'groups', type: 'class' }]);
+            }
+        }
+
+        window.switchChatTab = (tab) => {
+            const btnClass = document.getElementById('tabClassChats');
+            const btnTeacher = document.getElementById('tabTeacherChats');
+            
+            if (tab === 'class') {
+                btnClass.className = 'flex-1 py-2 text-sm font-bold rounded-lg bg-primary text-white transition-colors';
+                btnTeacher.className = 'flex-1 py-2 text-sm font-bold rounded-lg text-textMuted hover:bg-slate-50 transition-colors';
+                
+                // Load classes based on role to avoid undefined errors
+                let rooms = [];
+                if (userData.role === 'teacher' && userData.classes) {
+                    rooms = userData.classes.map(c => ({ id: `class_${c.replace('/','_')}`, name: `شات فصل ${c}`, icon: 'groups', type: 'class' }));
+                } else if (userData.role === 'student' && userData.class) {
+                    rooms = [{ id: `class_${userData.class.replace('/','_')}`, name: `شات فصل ${userData.class}`, icon: 'groups', type: 'class' }];
+                }
+                renderChatRoomsList(rooms);
+            } else {
+                btnTeacher.className = 'flex-1 py-2 text-sm font-bold rounded-lg bg-primary text-white transition-colors';
+                btnClass.className = 'flex-1 py-2 text-sm font-bold rounded-lg text-textMuted hover:bg-slate-50 transition-colors';
+                
+                renderChatRoomsList([{ id: 'teachers_global', name: 'غرفة المدرسين العامة', icon: 'forum', type: 'teacher' }]);
+            }
+        };
+
+        function renderChatRoomsList(rooms) {
+            const list = document.getElementById('chatRoomsList');
+            list.innerHTML = '';
+            rooms.forEach(room => {
+                list.innerHTML += `
+                    <div onclick="openChatRoom('${room.id}', '${room.name}', '${room.icon}')" class="p-4 border-b border-slate-100 flex items-center gap-3 cursor-pointer hover:bg-slate-50 transition-colors chat-room-item" id="roomBtn_${room.id}">
+                        <div class="bg-primary/10 text-primary w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0">
+                            <span class="material-symbols-rounded">${room.icon}</span>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-bold text-textMain text-sm">${room.name}</h4>
+                            <p class="text-xs text-textMuted truncate">اضغط للدخول للمحادثة</p>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        let currentChatUnsub = null;
+        window.openChatRoom = (roomId, roomName, icon) => {
+            currentChatRoom = roomId;
+            
+            // UI updates
+            document.querySelectorAll('.chat-room-item').forEach(el => el.classList.remove('bg-blue-50', 'border-l-4', 'border-primary'));
+            const activeBtn = document.getElementById(`roomBtn_${roomId}`);
+            if(activeBtn) activeBtn.classList.add('bg-blue-50', 'border-l-4', 'border-primary');
+            
+            // Mobile handling
+            if(window.innerWidth < 768) {
+                document.getElementById('chatRoomsList').classList.add('hidden-app');
+                document.getElementById('chatArea').classList.remove('hidden-app');
+            } else {
+                document.getElementById('chatArea').classList.remove('hidden-app');
+            }
+
+            document.getElementById('chatHeaderTitle').textContent = roomName;
+            document.getElementById('chatHeaderIcon').textContent = icon;
+            
+            const msgContainer = document.getElementById('messagesContainer');
+            msgContainer.innerHTML = '<div class="text-center text-textMuted text-xs mt-4">جاري تحميل الرسائل...</div>';
+
+            if (currentChatUnsub) currentChatUnsub();
+
+            // Note: Canvas env prefers fetching all and filtering, or simple queries.
+            const q = query(getColPath('messages')); 
+            
+            currentChatUnsub = onSnapshot(q, (snapshot) => {
+                msgContainer.innerHTML = '';
+                // Since ordering requires index, we sort in JS
+                const messages = [];
+                snapshot.forEach(doc => {
+                    const data = doc.data();
+                    if(data.roomId === roomId) messages.push({id: doc.id, ...data});
+                });
+                
+                messages.sort((a, b) => (a.timestamp?.toMillis() || 0) - (b.timestamp?.toMillis() || 0));
+
+                if(messages.length === 0) msgContainer.innerHTML = '<div class="text-center text-textMuted text-xs mt-4 bg-white/50 p-2 rounded-full w-max mx-auto glass">بداية المحادثة</div>';
+
+                let lastDate = null;
+
+                messages.forEach(msg => {
+                    const isMe = msg.senderId === currentUser.uid;
+                    const msgTime = msg.timestamp ? new Date(msg.timestamp.toDate()).toLocaleTimeString('ar-EG', {hour: '2-digit', minute:'2-digit'}) : 'الآن';
+                    
+                    let contentHtml = `<p class="text-sm">${msg.text}</p>`;
+                    if (msg.type === 'image') {
+                        // Dummy image rendering since we can't fully upload in this sandbox without config
+                        contentHtml = `<img src="${msg.text}" class="max-w-[200px] rounded-lg cursor-pointer" onclick="window.open('${msg.text}','_blank')">`;
+                    } else if (msg.type === 'file') {
+                         contentHtml = `<a href="#" class="flex items-center gap-2 bg-black/10 p-2 rounded-lg text-sm hover:underline"><span class="material-symbols-rounded">description</span> ملف مرفق</a>`;
+                    }
+
+                    msgContainer.innerHTML += `
+                        <div class="flex flex-col ${isMe ? 'items-start' : 'items-end'} mb-2 fade-in">
+                            ${!isMe ? `<span class="text-[10px] text-textMuted ml-2 mb-1">${msg.senderName} ${msg.senderRole==='teacher'? '(مدرس)' : ''}</span>` : ''}
+                            <div class="${isMe ? 'chat-bubble-me' : 'chat-bubble-other'} py-2 px-3 max-w-[80%] shadow-sm">
+                                ${contentHtml}
+                            </div>
+                            <span class="text-[9px] text-textMuted mt-1 mx-1">${msgTime}</span>
+                        </div>
+                    `;
+                });
+                msgContainer.scrollTop = msgContainer.scrollHeight;
+            });
+            unsubscribes.push(currentChatUnsub);
+        };
+
+        window.closeChatArea = () => {
+            document.getElementById('chatArea').classList.add('hidden-app');
+            document.getElementById('chatRoomsList').classList.remove('hidden-app');
+        };
+
+        window.sendMessage = async (e) => {
+            e.preventDefault();
+            if(!currentUser || !currentChatRoom) return;
+            const input = document.getElementById('msgInput');
+            const text = input.value.trim();
+            if(text === '') return;
+
+            input.value = ''; // clear early for UI responsiveness
+            
+            await addDoc(getColPath('messages'), {
+                roomId: currentChatRoom,
+                text: text,
+                type: 'text',
+                senderId: currentUser.uid,
+                senderName: userData.name,
+                senderRole: userData.role,
+                timestamp: serverTimestamp()
+            });
+        };
+
+        // Mock File Upload (since real Storage needs config)
+        window.handleFileUpload = (e) => {
+            const file = e.target.files[0];
+            if(!file) return;
+            
+            document.getElementById('uploadProgress').classList.remove('hidden-app');
+            
+            // Simulate upload delay then send dummy message
+            setTimeout(async () => {
+                 document.getElementById('uploadProgress').classList.add('hidden-app');
+                 
+                 // In a real app, upload to Firebase Storage, get URL, then save to Firestore
+                 const type = file.type.startsWith('image/') ? 'image' : 'file';
+                 const dummyUrl = type === 'image' ? 'https://via.placeholder.com/300x200?text=Image+Placeholder' : 'dummy_file';
+                 
+                 await addDoc(getColPath('messages'), {
+                    roomId: currentChatRoom,
+                    text: dummyUrl, // Would be actual URL
+                    type: type,
+                    senderId: currentUser.uid,
+                    senderName: userData.name,
+                    senderRole: userData.role,
+                    timestamp: serverTimestamp()
+                });
+            }, 1500);
+        };
+
+        // --- Notifications (Simple UI implementation) ---
+        window.showNotifications = () => {
+            showToast('لا توجد إشعارات جديدة حالياً', 'info');
+            document.getElementById('notifBadge').classList.add('hidden-app');
+        };
+
+    </script>
+</body>
+</html>
